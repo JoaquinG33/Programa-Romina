@@ -43,7 +43,7 @@ export default function Tutor() {
             Configurar la clave
           </a>
         </p>
-        <h2>Alternativas sin IA</h2>
+        <h2 class="h3 section">Alternativas sin IA</h2>
         <ul class="link-list">
           <li>
             <a href="#/feynman">Método Feynman con evaluación heurística</a>

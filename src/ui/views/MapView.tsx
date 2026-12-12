@@ -244,7 +244,7 @@ export default function MapView() {
                       <Icon name="chevronRight" size={18} />
                       <span class="map-unit-name">
                         <span class="map-unit-title">
-                          <UnitTag unit={u.id} lg /> <span class="muted small" style={{ fontWeight: 400 }}>{u.title !== u.short ? u.title : ''}</span>
+                          <UnitTag unit={u.id} lg full />
                         </span>
                         <span class="map-unit-sub">
                           {cs.length} conceptos · {practiced ? `${practiced} con práctica` : 'sin práctica aún'}

@@ -14,14 +14,6 @@ const LABS: Record<string, ComponentType> = {
   'lab-frutos': lazy(() => import('../labs/LabFrutos')),
   'lab-microalgas': lazy(() => import('../labs/LabMicroalgas')),
 };
-const LAB_ICON: Record<string, string> = {
-  'lab-ciclos': 'refresh',
-  'lab-clave': 'route',
-  'lab-esporas': 'sparkle',
-  'lab-formula-floral': 'leaf',
-  'lab-frutos': 'filter',
-  'lab-microalgas': 'search',
-};
 
 export default function Labs({ id }: { id?: string }) {
   const data = useApp();
@@ -61,26 +53,22 @@ export default function Labs({ id }: { id?: string }) {
   }
   return (
     <Page title="Laboratorios" lead="Ordenar, clasificar, construir e identificar. Cada resultado cuenta como práctica aplicada de los conceptos involucrados.">
-      <ul class="card-grid lab-cards">
+      <ul class="rows no-icon lab-rows">
         {Object.keys(LABS).map((id) => {
           const mine = runs.filter((r) => r.lab === id);
           const avg = mine.length ? mine.reduce((a, r) => a + r.score, 0) / mine.length : null;
           return (
             <li key={id}>
-              <div class="card">
-                <span class="row-icon" aria-hidden="true">
-                  <Icon name={LAB_ICON[id] ?? 'flask'} />
+              <a class="row-link" href={`#/lab/${id}`}>
+                <span class="row-main">
+                  <span class="row-title">{LAB_TITLES[id]}</span>
+                  <span class="row-desc">{LAB_DESC[id]}</span>
                 </span>
-                <h2 class="h4">
-                  <a href={`#/lab/${id}`}>{LAB_TITLES[id]}</a>
-                </h2>
-                <p class="small muted" style={{ margin: 0 }}>
-                  {LAB_DESC[id]}
-                </p>
-                <p class="xsmall muted" style={{ margin: 'auto 0 0' }}>
+                <span class="row-meta">
                   {mine.length ? `${mine.length} intento${mine.length === 1 ? '' : 's'} · promedio ${pct(avg)}` : 'Sin intentos'}
-                </p>
-              </div>
+                  <Icon name="chevronRight" />
+                </span>
+              </a>
             </li>
           );
         })}

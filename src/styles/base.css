@@ -8,6 +8,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Reserva el lugar de la barra de desplazamiento: la cabecera no salta entre páginas cortas y largas */
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;

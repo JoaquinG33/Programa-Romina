@@ -51,7 +51,9 @@
   --icon-sm: 1rem;
 
   /* Anchuras de contenido ------------------------------------------------- */
-  --measure: 68ch; /* lectura */
+  /* Lectura: unos 70 caracteres por línea con Onest a 18 px. En rem y no en ch: el «0» de Onest es ancho
+     y 68ch daba líneas de casi 90 caracteres. Escala con el tamaño de letra elegido en Ajustes. */
+  --measure: calc(37rem * var(--font-scale));
   --content-w: 75rem; /* páginas de trabajo */
   --content-narrow: 46rem; /* formularios, actividades centradas */
   --nav-w: 14.5rem;
@@ -86,6 +88,7 @@
   /* Texto */
   --ink: #1b1f1c; /* negro suave */
   --ink-2: #3b413d;
+  --ink-read: var(--ink); /* texto de lectura larga */
   --muted: #62675f; /* gris neutro cálido (5.6:1 sobre --bg) */
   /* Líneas */
   --line: #e6e3da;
@@ -153,6 +156,9 @@
   --sidebar: #171a17;
   --ink: #e8ebe7;
   --ink-2: #cfd5cf;
+  /* Lectura larga en oscuro: un punto por debajo de --ink (12:1 en lugar de 15:1) para reducir el
+     deslumbramiento en sesiones largas; los términos en negrita siguen en --ink y destacan más. */
+  --ink-read: #d5dbd5;
   --muted: #a4aca5;
   --line: #2e352f;
   --line-strong: #6c766e;

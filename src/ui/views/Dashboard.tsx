@@ -29,13 +29,13 @@ function recSubject(r: Recommendation): string {
 }
 
 const QUICK = [
-  { href: '#/biblioteca', label: 'Explicaciones', icon: 'book' },
-  { href: '#/visuales', label: 'Visuales', icon: 'layers' },
-  { href: '#/animaciones', label: 'Animaciones', icon: 'play' },
-  { href: '#/audio', label: 'Audio', icon: 'headphones' },
-  { href: '#/laboratorios', label: 'Laboratorios', icon: 'flask' },
-  { href: '#/examen', label: 'Simulador', icon: 'checkSquare' },
-  { href: '#/feynman', label: 'Método Feynman', icon: 'graduation' },
+  { href: '#/biblioteca', label: 'Explicaciones' },
+  { href: '#/visuales', label: 'Visuales' },
+  { href: '#/animaciones', label: 'Animaciones' },
+  { href: '#/audio', label: 'Audio' },
+  { href: '#/laboratorios', label: 'Laboratorios' },
+  { href: '#/examen', label: 'Simulador' },
+  { href: '#/feynman', label: 'Método Feynman' },
 ];
 
 export default function Dashboard() {
@@ -60,9 +60,6 @@ export default function Dashboard() {
       <section aria-labelledby="h-next">
         {main ? (
           <div class="hero">
-            <span class="hero-icon" aria-hidden="true">
-              <Icon name={recIcon(main)} size={34} />
-            </span>
             <div>
               <h2 id="h-next" class="hero-kicker">
                 ¿Qué debería estudiar ahora?
@@ -82,9 +79,6 @@ export default function Dashboard() {
           </div>
         ) : (
           <div class="hero">
-            <span class="hero-icon" aria-hidden="true">
-              <Icon name="check" size={34} />
-            </span>
             <div>
               <h2 id="h-next" class="hero-kicker">
                 ¿Qué debería estudiar ahora?
@@ -197,10 +191,7 @@ export default function Dashboard() {
         <ul class="quick">
           {QUICK.map((q) => (
             <li key={q.href}>
-              <a href={q.href}>
-                <Icon name={q.icon} size={22} />
-                {q.label}
-              </a>
+              <a href={q.href}>{q.label}</a>
             </li>
           ))}
         </ul>

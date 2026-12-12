@@ -83,7 +83,9 @@ export default function Visuals({ id }: { id?: string }) {
           </select>
         </label>
         <span class="muted small toolbar-end">
-          Los ciclos de vida están en <a href="#/animaciones">Animaciones</a>.
+          <span>
+            Los ciclos de vida están en <a href="#/animaciones">Animaciones</a>.
+          </span>
         </span>
       </div>
       {units.map((u) => {

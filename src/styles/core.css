@@ -324,6 +324,9 @@ input[type='radio'] {
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
+  /* Del ancho de sus opciones también dentro de grillas y columnas flex, que lo estiraban a lo ancho */
+  width: fit-content;
+  max-width: 100%;
   padding: 3px;
   gap: 2px;
   border-radius: var(--radius);
@@ -613,6 +616,8 @@ details > summary .count {
   margin-bottom: 0;
 }
 .tabs.seg .tab {
+  white-space: nowrap;
+  flex-shrink: 0;
   border-bottom: 0;
   margin: 0;
   padding: 0 0.9rem;
@@ -896,6 +901,11 @@ html.no-prov .block-meta .prov {
   font-family: var(--font-read);
   font-size: var(--fs-read);
   line-height: var(--lh-read);
+  color: var(--ink-read);
+}
+.reading strong,
+.study-body strong {
+  color: var(--ink);
 }
 .reading > section {
   margin-top: var(--sp-6);
@@ -931,6 +941,12 @@ html.no-prov .block {
   font-weight: var(--fw-semibold);
   color: var(--ink);
   margin-bottom: var(--sp-2);
+}
+/* «Explicación» y «Profundización» agrupan varios bloques: un escalón más que el título de cada bloque,
+   para que no parezca un bloque más desalineado del resto */
+.reading > section:not(.block) > .block-title {
+  font-size: var(--fs-lg);
+  margin: var(--sp-6) 0 var(--sp-4);
 }
 .block-meta {
   font-family: var(--font-ui);
@@ -1164,5 +1180,25 @@ html.no-prov .block {
   }
   .rows.no-icon .row-meta {
     grid-column: 1;
+  }
+}
+@media (max-width: 640px) {
+  /* Los segmentados no se parten en dos renglones: se compactan y, si aún no entran, se desplazan */
+  .seg {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .seg::-webkit-scrollbar {
+    display: none;
+  }
+  .seg-opt {
+    padding: 0 0.65rem;
+  }
+  .tabs.seg .tab {
+    padding: 0 0.5rem;
+  }
+  .toolbar-end {
+    margin-left: 0;
   }
 }

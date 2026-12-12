@@ -223,7 +223,7 @@ export default function Animations({ id }: { id?: string }) {
                     <span class="gallery-text">
                       <span class="gallery-title">{c.title}</span>
                       <span class="gallery-meta">
-                        <Icon name="play" size={12} /> {c.stages.length} etapas · {c.kind}
+                        {c.stages.length} etapas · {c.kind}
                       </span>
                     </span>
                   </a>

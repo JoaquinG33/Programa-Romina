@@ -24,6 +24,7 @@
 | `--surface`, `--surface-2`, `--surface-3` | `#fffefb`, `#f3f1ea`, `#eceae2` | Tarjetas, campos y bloques secundarios |
 | `--sidebar`, `--hero` | `#f8f6f0`, `#eef1ea` | Barra lateral y tarjeta de recomendación |
 | `--ink`, `--ink-2`, `--muted` | `#1b1f1c`, `#3b413d`, `#62675f` | Texto (`--muted` ≥ 5:1 sobre todas las superficies) |
+| `--ink-read` | igual a `--ink`; `#d5dbd5` en oscuro | Texto de lectura larga (`.reading`, `.study-body`). En oscuro baja un punto (12:1) para reducir el deslumbramiento; las negritas siguen en `--ink` |
 | `--line`, `--line-strong` | `#e6e3da`, `#878b83` | Divisores; bordes de controles (≥ 3:1) |
 | `--accent`, `--accent-hover`, `--accent-soft`, `--accent-text` | `#1f5b3c`, `#174a30`, `#e9efe8`, … | Único acento: acción principal, enlaces, elemento activo |
 | `--focus` | `#1a56c4` | Anillo de foco, distinto del acento para no confundirse con un estado |
@@ -36,13 +37,13 @@
 ## Tipografía
 - **Onest Variable** para interfaz y lectura (`--font-ui`, `--font-read`), empaquetada con la app y precacheada para uso sin conexión.
 - **Escala** (toda multiplicada por `--font-scale`, de 87,5 % a 150 % en Ajustes): `--fs-xs` 12 · `--fs-sm` 14 · `--fs-md` 16 · `--fs-read` 18 · `--fs-lg` 19 · `--fs-xl` 26 · `--fs-2xl` 34 px.
-- **Pesos** 400, 500, 600 y 650. **Interlineado:** 1,2 en títulos, 1,5 en la interfaz y 1,68 en lectura, con una medida de 68 caracteres.
+- **Pesos** 400, 500, 600 y 650. **Interlineado:** 1,2 en títulos, 1,5 en la interfaz y 1,68 en lectura, con una medida de unos 70 caracteres (`--measure`, 37 rem × tamaño de letra).
 
 ## Espacio, forma y tamaño
 - **Espaciado:** `--sp-1` a `--sp-8` (4, 8, 12, 16, 24, 32, 48 y 64 px).
 - **Radios:** 6 (`--radius-sm`), 10 (`--radius`), 14 (`--radius-lg`) y píldora.
 - **Controles:** 40 px (`--ctl-h`), 32 px (`-sm`) y 48 px (`-lg`). Ningún objetivo táctil mide menos de 24 px (WCAG 2.5.8).
-- **Anchos:** contenido de trabajo 75 rem, actividades centradas 46 rem, lectura 68 ch, barra lateral 14,5 rem y riel 4,25 rem.
+- **Anchos:** contenido de trabajo 75 rem, actividades centradas 46 rem, lectura 37 rem (`--measure`; en ch daba casi 90 caracteres porque el «0» de Onest es ancho), barra lateral 14,5 rem y riel 4,25 rem.
 - **Elevación:** bordes de 1 px por defecto. `--elev-1` y `--elev-2` solo para el cajón móvil y elementos flotantes.
 
 ## Movimiento
@@ -80,10 +81,19 @@ Inicio · Material de estudio · Temario · Práctica · Recursos · Organizar �
 | Vacío | `Empty` / `.empty` | Explica qué falta y ofrece la acción para empezar |
 | Pregunta | `QuestionView` | Tras corregir: «✓ Correcta», «✗ Incorrecta», «✓ Faltó marcar» |
 | Figura | `VisualFigure` | SVG más pie con procedencia y referencias |
-| Lectura (material de estudio) | `.study` (índice + `.study-body`), `.study-kicker` | Columna de lectura de 46 rem con `--font-read` e interlineado de lectura; índice fijo a la izquierda, que debajo de 1100 px pasa arriba y arranca plegado |
+| Lectura (material de estudio) | `.study` (índice + `.study-body`), `.study-kicker` | Columna de 46 rem con `--font-read` e interlineado de lectura: el texto corre a `--measure` y las tablas y figuras usan todo el ancho; índice fijo a la izquierda, que debajo de 1100 px pasa arriba y arranca plegado |
 | Nota del material | `.study-note` + `note-vacio` · `note-externo` · `note-contraste` · `note-clave` | Filete a la izquierda y una etiqueta breve en mayúsculas que dice qué es (vacío en las fuentes, información externa, contraste entre fuentes, idea clave); sin cajas de color |
 | Tabla del material | `.study-table` (`figure` + `.table-wrap` + `figcaption` con citas) | Se desplaza dentro de su caja en pantallas angostas; nunca ensancha la página |
 | Citas | `.cite`, `.cite-ref`, `.cite-sep` | Discretas, al final del bloque, enlazadas al visor de páginas. El separador «·» es texto real para que la línea pueda cortarse; se ocultan con «Mostrar procedencia» desactivado |
+
+## Refinamiento del 2026-12-12 (segunda pasada)
+- **Segmentados** (`.seg`) del ancho de sus opciones (`width: fit-content`); en menos de 640 px no se parten en dos renglones: se compactan y, si no entran, se desplazan.
+- **Inicio:** la recomendación es lo protagonista (el tema recomendado lleva el tamaño grande; la pregunta «¿Qué debería estudiar ahora?» queda como rótulo); sin ícono decorativo. Los accesos rápidos son una línea de enlaces de texto, no siete tarjetas con ícono.
+- **Laboratorios** como lista de filas (`.rows.no-icon`), igual que Unidades; toda la fila es el enlace.
+- **Galerías:** la miniatura es una celda de alto definido, así que los esquemas entran enteros; las tablas se muestran a escala desde su comienzo.
+- **Vista de concepto:** «Explicación» y «Profundización» agrupan bloques y van un escalón por encima del título de cada bloque.
+- `scrollbar-gutter: stable`: la cabecera no salta entre páginas cortas y largas.
+- Antes y después en [rediseno/pasada-2026-12-12](rediseno/pasada-2026-12-12/INFORME.md).
 
 ## Accesibilidad (WCAG 2.2 AA)
 - **Contraste:** script sobre 2.428 elementos de texto en 19 vistas, en ambos temas, con 0 por debajo de 4,5:1 (3:1 en texto grande). Bordes de control a 3,3:1 en claro y 3,8:1 en oscuro.
