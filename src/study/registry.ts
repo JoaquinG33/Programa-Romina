@@ -19,6 +19,7 @@ export interface StudyUnit {
   unit: string;
   code: string;
   title: string;
+  short: string;
   chapters: StudyChapter[];
 }
 
@@ -27,6 +28,7 @@ export const studyUnits: StudyUnit[] = botanica.units.map((p) => ({
   unit: p.unit.id,
   code: p.unit.code,
   title: p.unit.title,
+  short: p.unit.short,
   chapters: chapters.filter((c) => c.unit === p.unit.id),
 }));
 

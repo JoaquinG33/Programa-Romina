@@ -116,7 +116,7 @@ function Chapter({ ch }: { ch: StudyChapter }) {
                   <li key={x.unit} class={x.unit === ch.unit ? 'is-current' : ''}>
                     {x.unit === ch.unit ? (
                       <>
-                        <span class="study-nav-unit">{x.title}</span>
+                        <span class="study-nav-unit">{x.short}</span>
                         <ol class="study-nav-chapters">
                           {x.chapters.map((c) => (
                             <li key={c.id}>
@@ -137,9 +137,9 @@ function Chapter({ ch }: { ch: StudyChapter }) {
                         </ol>
                       </>
                     ) : x.chapters.length ? (
-                      <a href={`#/estudio/${x.unit}/${x.chapters[0].id}`}>{x.title}</a>
+                      <a href={`#/estudio/${x.unit}/${x.chapters[0].id}`}>{x.short}</a>
                     ) : (
-                      <span class="muted">{x.title}</span>
+                      <span class="muted">{x.short}</span>
                     )}
                   </li>
                 ))}
