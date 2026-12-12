@@ -393,8 +393,7 @@ function RelList({ ids, current, onPick }: { ids: string[]; current: string; onP
             </button>
             <span class="muted xsmall" style={{ whiteSpace: 'nowrap' }}>
               {c.unit !== current ? `${reg.unitById.get(c.unit)?.code} · ` : ''}
-              <span class={`lv-dot lv-${m.get(id)!.level}`} title={LEVEL_LABEL[m.get(id)!.level]} />
-              <span class="sr-only"> {LEVEL_LABEL[m.get(id)!.level]}</span>
+              {LEVEL_LABEL[m.get(id)!.level]}
             </span>
           </li>
         );

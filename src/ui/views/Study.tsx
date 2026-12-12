@@ -1,4 +1,5 @@
-import { useEffect } from 'preact/hooks';
+import { Fragment } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { app, reg, useApp } from '../state';
 import { useRoute } from '../router';
 import { Page, Notice } from '../components/common';
@@ -70,6 +71,21 @@ function StudyIndex({ focus }: { focus?: string }) {
   );
 }
 
+// En pantallas anchas el índice es una columna fija (siempre abierta); en angostas arranca plegado
+// para que el capítulo quede a la vista y el índice se abra a pedido.
+const WIDE_QUERY = '(min-width: 1101px)';
+function useWideLayout() {
+  const [wide, setWide] = useState(() => typeof matchMedia !== 'function' || matchMedia(WIDE_QUERY).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const mq = matchMedia(WIDE_QUERY);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return wide;
+}
+
 function Chapter({ ch }: { ch: StudyChapter }) {
   const data = useApp();
   const r = useRoute();
@@ -89,6 +105,7 @@ function Chapter({ ch }: { ch: StudyChapter }) {
   const concepts = ch.concepts.map((c) => reg.conceptById.get(c)).filter((c): c is NonNullable<typeof c> => !!c);
   const practice = concepts.filter((c) => (reg.questionsByConcept.get(c.id)?.length ?? 0) > 0).map((c) => c.id);
   const refs = chapterRefs(ch);
+  const wide = useWideLayout();
 
   return (
     <Page
@@ -108,7 +125,7 @@ function Chapter({ ch }: { ch: StudyChapter }) {
     >
       <div class={`study${data.prefs.showProvenance ? '' : ' no-cites'}`}>
         <aside class="study-aside" aria-label="Contenido del material">
-          <details class="study-nav" open>
+          <details class="study-nav" open={wide}>
             <summary>Contenido</summary>
             <nav aria-label="Unidades y capítulos">
               <ul class="study-nav-units">
@@ -234,9 +251,17 @@ function Cite({ refs }: { refs: Ref[] }) {
     <span class="cite">
       {' '}
       {refs.map((r, i) => (
-        <a key={i} class="cite-ref" href={`#/fuentes?doc=${r.doc}&p=${r.page}`} title={reg.sourceById.get(r.doc)?.title}>
-          {reg.refLabel(r)}
-        </a>
+        <Fragment key={i}>
+          {/* Separador con espacios reales: permite cortar la línea entre citas en pantallas angostas. */}
+          {i > 0 && (
+            <span class="cite-sep" aria-hidden="true">
+              {' · '}
+            </span>
+          )}
+          <a class="cite-ref" href={`#/fuentes?doc=${r.doc}&p=${r.page}`} title={reg.sourceById.get(r.doc)?.title}>
+            {reg.refLabel(r)}
+          </a>
+        </Fragment>
       ))}
     </span>
   );

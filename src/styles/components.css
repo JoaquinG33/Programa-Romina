@@ -533,8 +533,8 @@
   left: 0.5rem;
   font-size: 0.6875rem;
   font-weight: var(--fw-semibold);
-  padding: 0 0.35rem;
-  border-radius: var(--radius-pill);
+  padding: 0 0.3rem;
+  border-radius: 3px;
   background: var(--accent);
   color: var(--accent-ink);
   line-height: 1.2rem;
@@ -581,21 +581,14 @@
   margin: 0;
 }
 .route-list > li::before {
-  content: counter(route);
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  font-size: var(--fs-xs);
+  content: counter(route) ".";
+  font-variant-numeric: tabular-nums;
   font-weight: var(--fw-semibold);
-  color: var(--ink-2);
+  color: var(--muted);
+  text-align: right;
 }
 .route-list > li:first-child::before {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  color: var(--accent-text);
 }
 .route-list a {
   color: var(--ink);
@@ -2305,8 +2298,7 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.cite-ref + .cite-ref::before {
-  content: ' · ';
+.cite-sep {
   color: var(--muted);
 }
 .cite-ref:hover {
