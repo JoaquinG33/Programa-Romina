@@ -2,6 +2,8 @@
 
 **Objetivo:** una herramienta de estudio sobria, cálida y legible para sesiones largas. Sin degradados ni glassmorphism, sin sombras marcadas, sin gamificación infantil (no hay rachas, medallas ni confeti) y sin métricas decorativas: cada número sale del modelo de dominio.
 
+**Sin adornos (2026-12-12):** no hay puntos, círculos ni cuadrados decorativos, y se redujeron las píldoras, los bordes y los indicadores. Un indicador se queda solo si codifica información que no está escrita al lado: el punto de nivel en los nodos del mapa y su leyenda. Los niveles, los estados y la procedencia se nombran con texto.
+
 **Divulgación progresiva:** cada vista muestra primero lo que la tarea necesita (una acción principal) y deja los detalles a un clic, en plegables (`.disclosure`, `.more`). Contexto del rediseño en [REDISENO_INTEGRAL_UX_UI.md](REDISENO_INTEGRAL_UX_UI.md).
 
 ## Archivos
@@ -53,10 +55,11 @@
 | ≥ 1180 px | Barra lateral completa con subsecciones bajo la categoría activa |
 | < 1180 px | Riel de íconos más franja de pestañas de subsecciones |
 | < 860 px | Menú desplegable (cajón) y barra superior compacta |
+| < 1100 px | Material de estudio en una columna: el índice pasa arriba y arranca plegado |
 | < 640 y < 560 px | Ajustes por módulo: tarjetas en una columna, tablas compactas |
 
 ## Navegación
-Inicio · Temario · Práctica · Recursos · Organizar · Ajustes. Las rutas no cambiaron; `activeLeaf()` decide la categoría y la subsección actuales (`aria-current`). Modo foco (Alt+F) y modo inmersivo durante el simulacro.
+Inicio · Material de estudio · Temario · Práctica · Recursos · Organizar · Ajustes. Las rutas no cambiaron; `activeLeaf()` decide la categoría y la subsección actuales (`aria-current`). Modo foco (Alt+F) y modo inmersivo durante el simulacro.
 
 ## Componentes
 | Componente | Clase o componente | Regla |
@@ -68,15 +71,19 @@ Inicio · Temario · Práctica · Recursos · Organizar · Ajustes. Las rutas no
 | Filas | `.rows` › `.row-link` (`.row-icon`, `.row-main`, `.row-meta` con el chevron dentro) | Listas navegables escaneables |
 | Barra de sesión | `.session-bar` | Progreso, «i de n», Terminar |
 | Cifras | `.facts` | Número grande sobre una etiqueta |
-| Nivel de dominio | `.lv-badge`, `.lv-dot` | El círculo se llena según el nivel, siempre con el nombre del nivel |
+| Nivel de dominio | `.lv-badge` (texto), `.lv-dot` | El nombre del nivel como texto. El círculo que se llena según el nivel queda solo en los nodos del mapa y en su leyenda |
 | Medidor | `.meter` | Solo valores del modelo, con su número |
-| Estado | `.status` + `status-*` | Solo en la píldora: no usar estas clases en contenedores |
+| Estado | `.status` + `status-*` | Texto en el color del estado, sin fondo ni píldora; no usar estas clases en contenedores |
 | Aviso | `.notice` (`info`, `warn`, `ok`, `bad`) | Varios avisos del mismo tipo se agrupan en uno con lista |
 | Tabla | `.table` (`num`, `ctr`, `dense`, `plain`), `.table-wrap` | Con `caption` (visible o `sr-only`) y `scope` |
 | Página | `Page` (`crumbs`, `narrow`, `wide`, `actions`) | Migas en las vistas de detalle |
 | Vacío | `Empty` / `.empty` | Explica qué falta y ofrece la acción para empezar |
 | Pregunta | `QuestionView` | Tras corregir: «✓ Correcta», «✗ Incorrecta», «✓ Faltó marcar» |
 | Figura | `VisualFigure` | SVG más pie con procedencia y referencias |
+| Lectura (material de estudio) | `.study` (índice + `.study-body`), `.study-kicker` | Columna de lectura de 46 rem con `--font-read` e interlineado de lectura; índice fijo a la izquierda, que debajo de 1100 px pasa arriba y arranca plegado |
+| Nota del material | `.study-note` + `note-vacio` · `note-externo` · `note-contraste` · `note-clave` | Filete a la izquierda y una etiqueta breve en mayúsculas que dice qué es (vacío en las fuentes, información externa, contraste entre fuentes, idea clave); sin cajas de color |
+| Tabla del material | `.study-table` (`figure` + `.table-wrap` + `figcaption` con citas) | Se desplaza dentro de su caja en pantallas angostas; nunca ensancha la página |
+| Citas | `.cite`, `.cite-ref`, `.cite-sep` | Discretas, al final del bloque, enlazadas al visor de páginas. El separador «·» es texto real para que la línea pueda cortarse; se ocultan con «Mostrar procedencia» desactivado |
 
 ## Accesibilidad (WCAG 2.2 AA)
 - **Contraste:** script sobre 2.428 elementos de texto en 19 vistas, en ambos temas, con 0 por debajo de 4,5:1 (3:1 en texto grande). Bordes de control a 3,3:1 en claro y 3,8:1 en oscuro.

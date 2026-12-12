@@ -150,6 +150,11 @@ describe('integración con el resto de la app', () => {
     }
   });
 
+  it('cada concepto del programa tiene un capítulo que lo desarrolla', () => {
+    const sinCapitulo = [...reg.conceptById.keys()].filter((id) => !chapterForConcept(id));
+    expect(sinCapitulo).toEqual([]);
+  });
+
   it('la acción Aprender del plan abre el capítulo del concepto', () => {
     const ch = chapters[0];
     expect(chapterForConcept(ch.concepts[0])).toBe(ch);

@@ -1,7 +1,7 @@
 ---
 title: Clasificación y grupos primitivos
 subtitle: Hongos ameboides, pseudohongos, quitridiomicetos y zigomicetos
-concepts: hon-clasificacion, hon-oomicetos
+concepts: hon-clasificacion, hon-oomicetos, hon-quitridios-zigos
 ---
 
 Los hongos se clasifican sobre todo por los detalles de su **ciclo de vida** y de sus **estructuras reproductoras**, porque el micelio ofrece muy pocos caracteres. En las últimas décadas, la comparación de secuencias de ADN cambió profundamente la clasificación: mostró que algunos «hongos» clásicos no están emparentados con el resto y permitió ubicar a muchos hongos que solo se conocían en su fase asexual. {nabors-hongos 5; izco-hongos 15}

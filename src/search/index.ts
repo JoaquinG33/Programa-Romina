@@ -38,9 +38,9 @@ export function buildIndex(reg: Registry): { ms: MiniSearch<SearchDoc>; docs: Ma
   }
   // Material de estudio: un documento por apartado, para llevar directo a la sección del capítulo.
   for (const ch of chapters) {
-    const intro = ch.intro.map(nodeText).join(' ');
+    const intro = plain(ch.intro.map(nodeText).join(' '));
     ch.sections.forEach((sec, i) => {
-      docs.push({ id: `e:${ch.id}:${sec.id}`, kind: 'estudio', title: `${sec.title} · ${ch.title}`, unit: ch.unit, href: `#/estudio/${ch.unit}/${ch.id}?s=${sec.id}`, text: (i === 0 ? intro + ' ' : '') + sec.nodes.map(nodeText).join(' ') });
+      docs.push({ id: `e:${ch.id}:${sec.id}`, kind: 'estudio', title: `${sec.title} · ${ch.title}`, unit: ch.unit, href: `#/estudio/${ch.unit}/${ch.id}?s=${sec.id}`, text: (i === 0 ? intro + ' ' : '') + plain(sec.nodes.map(nodeText).join(' ')) });
     });
     if (!ch.sections.length) docs.push({ id: `e:${ch.id}`, kind: 'estudio', title: ch.title, unit: ch.unit, href: `#/estudio/${ch.unit}/${ch.id}`, text: intro });
   }

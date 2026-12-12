@@ -7,6 +7,7 @@ Suite de estudio interactiva y adaptativa de **Botánica** (Sistemática vegetal
 
 - Stack: Preact 11, TypeScript, Vite 8, Vitest, IndexedDB (`idb`), FSRS (`ts-fsrs`), búsqueda con `minisearch`.
 - Interfaz y contenido en español.
+- Incluye un **Material de estudio** (`#/estudio`) de 38 capítulos escritos a partir de los PDF. Su contenido está en `src/study/content/` y es texto propio con citas a página.
 - Navegación por hash (`#/...`), rutas relativas (`base: './'`) y service worker (`public/sw.js`) para uso sin conexión.
 
 ## Repositorio y despliegue
@@ -32,10 +33,13 @@ npm test          # vitest
 - La web carga correctamente en la URL publicada (comprobado el 2026-12-12).
 - **Sin verificar:** el registro del service worker (modo sin conexión) en la web publicada. Comprobar en Chrome: F12 → Application → Service Workers.
 - El historial de git empieza el 2026-12-12 con un solo commit inicial; el trabajo anterior no tiene historial.
+- `develop` tiene el material de estudio y el refinamiento visual del 2026-12-12, **todavía sin unir a `main` ni publicar**, pendientes de revisión.
+- `docs/ref-check.json` se regenera al correr las pruebas; no hace falta commitear sus cambios.
 
 ## Dónde leer más
 Toda la documentación está en `docs/`:
 - `PROJECT_STATUS.md`: estado de la app, contenido cargado y cifras.
+- `MATERIAL_DE_ESTUDIO.md`: el manual de estudio, su formato y los temas que las fuentes no cubren.
 - `ARCHITECTURE.md` y `DECISIONS.md`: estructura del código y decisiones tomadas.
 - `ROADMAP.md`: pendientes.
 - `DESIGN_SYSTEM.md`, `REDISENO_INTEGRAL_UX_UI.md`, `AUDITORIA_RECURSOS_VISUALES.md`: diseño y revisión de figuras.

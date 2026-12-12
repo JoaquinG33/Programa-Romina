@@ -1,8 +1,23 @@
 # Informe de pruebas
 
-Fecha de la última ejecución: 2026-12-09. Entorno: Windows 11, Node 22, Vitest 5.1.2 (jsdom y fake-indexeddb) y el navegador integrado de Claude (Chromium).
+Fecha de la última ejecución: 2026-12-12. Entorno: Windows 11, Node 22, Vitest 5.1.2 (jsdom y fake-indexeddb) y el navegador integrado de Claude (Chromium).
 
 Este informe distingue entre lo **ejecutado y aprobado**, lo **verificado manualmente** y lo **no probado**. Nada de lo que figura como aprobado deja de haberse ejecutado.
+
+## 0. Material de estudio y refinamiento visual (2026-12-12)
+**Resultado: `npx tsc --noEmit` sin errores; `npm test`: 10 archivos, 284 pruebas, todas aprobadas; `npm run build` compila.**
+
+| Qué | Cómo | Resultado |
+|---|---|---|
+| `tests/study.test.ts` (202 pruebas, nuevo) | Formato de capítulos; por capítulo, conceptos, figuras, ciclos, documentos, anclas y citas; páginas citadas dentro del PDF; vocabulario en común con la página citada; cada concepto con su capítulo; «Aprender» del plan; duraciones | Todas aprobadas. La comprobación de vocabulario no marca ningún bloque (tope admitido: 5 %). La prueba «cada concepto tiene capítulo» detectó que `hon-quitridios-zigos` no estaba enlazado aunque el capítulo lo desarrolla; corregido |
+| Desborde a 375 px | Script de `scrollWidth` en 18 rutas y varios capítulos | Encontró que las citas sin espacio entre sí ensanchaban los capítulos a 626 px; corregido con un separador de texto real. 0 desbordes restantes |
+| Índice del capítulo | 375 px y 1280 px, también al cambiar de tamaño | Plegado en pantallas angostas, abierto en las anchas |
+| Temas | Capítulos, mapa, unidades y plan en claro y oscuro | Sin problemas de lectura; tablas, notas y figuras legibles en ambos |
+| Búsqueda | «fusión triple», «zigospora» | Devuelve las secciones de los capítulos. Los fragmentos mostraban asteriscos del Markdown; corregido |
+| Sin conexión | Build de producción, cargar una vez, apagar el servidor, recargar un capítulo y buscar | El service worker precargó 54 recursos, incluidos los capítulos; capítulo y búsqueda funcionan sin red |
+| Plan y unidades | Captura de «Próximos días» y de Unidades | Agenda en columnas (fecha, actividad, tema, duración); unidades sin círculos y «Sin práctica» en gris |
+
+**No probado en esta tanda:** lector de pantalla real y navegadores distintos de Chromium. Tampoco hubo una revisión por un docente de la materia (ver MATERIAL_DE_ESTUDIO.md).
 
 ## 1. Pruebas automáticas: `npm test`
 **Resultado: 9 archivos, 82 pruebas, todas aprobadas** (última ejecución tras la auditoría de recursos visuales del 2026-12-09; las 10 pruebas nuevas están en `tests/visuals.test.ts` y se detallan en AUDITORIA_RECURSOS_VISUALES.md §6).
@@ -77,7 +92,7 @@ Este informe distingue entre lo **ejecutado y aprobado**, lo **verificado manual
 ```
 npm install
 npm run extract -- "<carpeta con los PDF>" [carpeta con el OCR]   # opcional: texto de los PDF (requiere pdftotext); sin él, refs.test se omite
-npm test                 # 82 pruebas
+npm test                 # 284 pruebas
 npm run build
 npm run preview          # sirve dist/ en http://localhost:4173
 ```

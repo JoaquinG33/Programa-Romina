@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 2026-12-09.
+Última actualización: 2026-12-12.
 
 ## Cómo usarla
 ```
@@ -8,9 +8,22 @@ npm install
 npm run dev        # desarrollo: http://localhost:5173
 npm run build      # build estático en dist/
 npm run preview    # sirve dist/ en http://localhost:4173 (funciona sin conexión después de la primera visita)
-npm test           # 82 pruebas
+npm test           # 284 pruebas
 ```
 Opcional: ejecutar `npm run extract -- "<carpeta con los PDF>"` para habilitar el visor de páginas, la búsqueda dentro de los PDF y el verificador de citas.
+
+## Material de estudio y refinamiento visual (2026-12-12)
+- **Material de estudio** (`#/estudio`): un manual digital de 38 capítulos en las 7 unidades, armado a partir de los documentos del programa. Cubre los 69 conceptos, con unas 1200 citas a página, 71 tablas comparativas y las figuras y los ciclos ya existentes.
+  - Los temas que las fuentes no cubren se declaran como **vacíos** (14 notas) y no se completan con suposiciones. La poca información externa que se usa va marcada (7 notas).
+  - Se integra con el resto de la app: el plan («Aprender»), la búsqueda, el modo sin conexión y la procedencia. No tiene progreso propio.
+  - Detalle en [MATERIAL_DE_ESTUDIO.md](MATERIAL_DE_ESTUDIO.md).
+- **Refinamiento visual:**
+  - Sin puntos, círculos ni cuadrados decorativos.
+  - Los estados y niveles se muestran como texto, sin píldoras.
+  - La ruta recomendada del mapa se numera con cifras.
+  - Planificador: duración de «Hoy» corregida y «Próximos días» en columnas.
+  - Unidades sin círculos, con «Sin práctica» en gris.
+- Pruebas y verificación en [TEST_REPORT.md](TEST_REPORT.md) §0.
 
 ## Rediseño integral UX/UI (2026-12-09)
 Interfaz rediseñada y simplificada sin quitar funciones ni tocar contenidos, algoritmos ni formatos de datos. Hay navegación nueva en 6 categorías, un sistema de diseño con tokens (Onest, crema y verde botánico), divulgación progresiva en todos los módulos y una vista nueva, **Progreso**. Se corrigieron 3 defectos de interfaz: enlaces rotos a Ajustes › IA, la opción incorrecta mostrada en verde y la tarjeta de error coloreada entera. Detalle, verificación y pendientes en [REDISENO_INTEGRAL_UX_UI.md](REDISENO_INTEGRAL_UX_UI.md).
@@ -46,6 +59,7 @@ Leyenda: ✅ implementado y verificado (pruebas o navegador) · 🟡 implementad
 
 | Módulo | Estado | Notas |
 |---|---|---|
+| Material de estudio | ✅ | 38 capítulos con citas, tablas, figuras, ciclos y vacíos declarados; búsqueda y sin conexión verificados. **Falta la revisión de un docente** |
 | Inicio y «¿Qué debería estudiar ahora?» | ✅ | Una recomendación principal con su motivo; alternativas plegadas; distingue «sin evidencia» de «sin dominio» |
 | Progreso (nuevo) | ✅ | Estadísticas, refuerzos, fortalezas, detalle por unidad y simulacros |
 | Mapa de conocimiento | ✅ | Agrupado por unidad y plegable; resalta las relaciones directas; ruta recomendada con una acción; vista de lista |
@@ -77,6 +91,7 @@ Leyenda: ✅ implementado y verificado (pruebas o navegador) · 🟡 implementad
 
 ## Documentos
 - [ARCHITECTURE.md](ARCHITECTURE.md): cómo está hecha la app.
+- [MATERIAL_DE_ESTUDIO.md](MATERIAL_DE_ESTUDIO.md): el manual de estudio, su formato, sus vacíos y sus pruebas.
 - [AUDITORIA_RECURSOS_VISUALES.md](AUDITORIA_RECURSOS_VISUALES.md): auditoría de figuras y animaciones.
 - [DECISIONS.md](DECISIONS.md): decisiones, incluidos los costos de la IA.
 - [CONTENT_MAP.md](CONTENT_MAP.md) y [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md): generados a partir de los datos.
