@@ -24,7 +24,6 @@ export const PROV_HELP: Record<Provenance, string> = {
 export function ProvBadge({ prov }: { prov: Provenance }) {
   return (
     <span class={`prov prov-${prov}`} title={PROV_HELP[prov]}>
-      <span class="prov-mark" aria-hidden="true" />
       {PROV_SHORT[prov]}
       <span class="sr-only">: {PROV_HELP[prov]}</span>
     </span>

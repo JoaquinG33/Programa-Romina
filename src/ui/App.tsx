@@ -9,6 +9,7 @@ import { NAV, activeLeaf } from './nav';
 const Dashboard = lazy(() => import('./views/Dashboard'));
 const MapView = lazy(() => import('./views/MapView'));
 const Library = lazy(() => import('./views/Library'));
+const Study = lazy(() => import('./views/Study'));
 const ConceptView = lazy(() => import('./views/ConceptView'));
 const Glossary = lazy(() => import('./views/Glossary'));
 const Visuals = lazy(() => import('./views/Visuals'));
@@ -34,6 +35,8 @@ function View() {
   switch (a ?? '') {
     case '':
       return <Dashboard />;
+    case 'estudio':
+      return <Study unit={b ?? r.query.get('u') ?? undefined} chapter={r.parts[2]} />;
     case 'mapa':
       return <MapView />;
     case 'biblioteca':

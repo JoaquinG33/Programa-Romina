@@ -21,6 +21,13 @@ export interface NavSection {
 export const NAV: NavSection[] = [
   { id: 'inicio', label: 'Inicio', icon: 'home', href: '#/', children: [{ href: '#/', label: 'Inicio', match: [''] }] },
   {
+    id: 'estudio',
+    label: 'Material de estudio',
+    icon: 'bookOpen',
+    href: '#/estudio',
+    children: [{ href: '#/estudio', label: 'Material de estudio', match: ['estudio'] }],
+  },
+  {
     id: 'temario',
     label: 'Temario',
     icon: 'book',

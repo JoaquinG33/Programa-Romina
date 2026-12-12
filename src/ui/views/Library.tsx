@@ -1,9 +1,10 @@
 import { app, reg, useApp } from '../state';
-import { Page, Meter, pct, UnitTag, Notice } from '../components/common';
+import { Page, Meter, pct, Notice } from '../components/common';
 import { Icon } from '../components/Icon';
 import { Refs } from '../components/Prov';
 import { Md } from '../components/Md';
 import { LEVEL_LABEL, unitProgress } from '../../engine/mastery';
+import { studyUnits } from '../../study/registry';
 
 const IMP_LABEL: Record<string, string> = { fundamental: 'Fundamental', secundario: 'Secundario', complementario: 'Complementario' };
 
@@ -14,32 +15,40 @@ export default function Library({ unit }: { unit?: string }) {
 
   if (!up) {
     return (
-      <Page title="Unidades" lead="Cada concepto se explica en tres niveles —repaso de 1 minuto, comprensión de 5 minutos y estudio profundo—, siempre con su procedencia y páginas.">
+      <Page title="Unidades" lead={<>Síntesis de cada concepto en tres niveles, para repasar lo estudiado. Para aprender un tema desde el principio, usá el <a href="#/estudio">Material de estudio</a>.</>}>
         {unit && <Notice kind="warn">No existe la unidad «{unit}».</Notice>}
-        <ul class="rows unit-rows no-icon">
+        <ul class="rows unit-rows">
           {reg.units.map((u) => {
             const p = unitProgress(reg, u.id, m);
+            const ch = studyUnits.find((x) => x.unit === u.id)?.chapters.length ?? 0;
             return (
               <li key={u.id}>
                 <a href={`#/unidad/${u.id}`} class="row-link">
+                  <span class="unit-row-code" aria-hidden="true">
+                    {u.code}
+                  </span>
                   <span class="row-main">
                     <span class="row-title">
-                      <UnitTag unit={u.id} lg /> <span class="muted" style={{ fontWeight: 400 }}>{u.title !== u.short ? `· ${u.title}` : ''}</span>
+                      <span class="sr-only">Unidad {u.code}: </span>
+                      {u.title}
                     </span>
                     <span class="row-desc">{u.summary.replace(/\*\*?/g, '')}</span>
+                    <span class="unit-row-facts">
+                      <span>{p.total} conceptos</span>
+                      {ch > 0 && <span>{ch} capítulo{ch === 1 ? '' : 's'} de estudio</span>}
+                      {u.gaps?.length ? <span title="Temas del programa que el material no cubre del todo">{u.gaps.length} vacío{u.gaps.length === 1 ? '' : 's'} documental{u.gaps.length === 1 ? '' : 'es'}</span> : null}
+                    </span>
                   </span>
                   <span class="row-meta">
                     {p.practiced > 0 ? (
-                      <>
-                        <Meter value={p.score} label={`Dominio de ${u.title}`} size="sm" /> {pct(p.score)}
-                      </>
+                      <span class="unit-row-score">
+                        <Meter value={p.score} label={`Dominio de ${u.title}`} size="sm" /> <span class="row-num">{pct(p.score)}</span>
+                      </span>
                     ) : (
-                      <span>Sin práctica</span>
+                      <span class="unit-row-none">Sin práctica</span>
                     )}
-                    <span>· {p.total} conceptos</span>
-                    {u.gaps?.length ? <span class="badge badge-warn" title="Temas del programa que el material no cubre del todo">{u.gaps.length} vacío{u.gaps.length === 1 ? '' : 's'}</span> : null}
+                    <Icon name="chevronRight" />
                   </span>
-                  <Icon name="chevronRight" />
                 </a>
               </li>
             );
@@ -52,13 +61,14 @@ export default function Library({ unit }: { unit?: string }) {
   const u = up.unit;
   const concepts = reg.topoOrder(up.concepts.map((c) => c.id));
   const firstPending = concepts.find((c) => !m.get(c.id)?.practiced);
+  const studyFirst = studyUnits.find((x) => x.unit === u.id)?.chapters[0]?.id;
   return (
     <Page
       title={u.title}
       crumbs={[{ href: '#/biblioteca', label: 'Unidades' }]}
       lead={
         <span class="unit-head-meta">
-          <UnitTag unit={u.id} />
+          <span>Unidad {u.code}</span>
           <span>{up.concepts.length} conceptos</span>
           <span>{up.questions.length} preguntas</span>
           <span>{up.flashcards.length} tarjetas</span>
@@ -67,12 +77,16 @@ export default function Library({ unit }: { unit?: string }) {
       }
       actions={
         <>
-          {firstPending && (
+          {studyFirst ? (
+            <a class="btn btn-primary" href={`#/estudio/${u.id}/${studyFirst}`}>
+              Estudiar la unidad
+            </a>
+          ) : firstPending ? (
             <a class="btn btn-primary" href={`#/concepto/${firstPending.id}`}>
               Estudiar
             </a>
-          )}
-          <a class={firstPending ? 'btn' : 'btn btn-primary'} href={`#/practica?unidad=${u.id}`}>
+          ) : null}
+          <a class={firstPending || studyFirst ? 'btn' : 'btn btn-primary'} href={`#/practica?unidad=${u.id}`}>
             Practicar la unidad
           </a>
           <a class="btn btn-ghost" href={`#/repaso?unidad=${u.id}`}>

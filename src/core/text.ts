@@ -81,3 +81,11 @@ export function seeded(seed: number): () => number {
 
 export const DAY = 86_400_000;
 export const fmtMin = (ms: number) => `${Math.max(1, Math.round(ms / 60000))} min`;
+/** Formatea una duración expresada en minutos («45 min», «1 h 20 min»). */
+export const fmtMinutes = (min: number) => {
+  const m = Math.max(1, Math.round(min));
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return r ? `${h} h ${r} min` : `${h} h`;
+};

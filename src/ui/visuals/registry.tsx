@@ -47,7 +47,7 @@ const NO_LABEL_TOGGLE = new Set(['v-tabla-filos-algas', 'v-clasificacion-hongos'
 /** Figura completa con título, descripción, simplificaciones, procedencia y referencias. */
 export function VisualFigure({ id, compact }: { id: string; compact?: boolean }) {
   const v = reg.visualById.get(id);
-  const cyc = CYCLE_VISUALS[id] ? reg.cycleById.get(CYCLE_VISUALS[id]) : undefined;
+  const cyc = reg.cycleById.get(CYCLE_VISUALS[id] ?? id);
   const title = v?.title ?? cyc?.title ?? id;
   const refs = v?.refs ?? cyc?.refs;
   const simp = v?.simplifications ?? cyc?.simplifications;

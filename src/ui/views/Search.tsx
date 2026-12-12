@@ -5,7 +5,7 @@ import { Page, Notice, UnitTag } from '../components/common';
 import { Icon } from '../components/Icon';
 import { buildIndex, loadSourceIndex, search, snippet, type DocKind, type Hit } from '../../search/index';
 
-const KIND_LABEL: Record<DocKind, string> = { concepto: 'Conceptos', termino: 'Glosario', pregunta: 'Preguntas', visual: 'Visuales', ciclo: 'Ciclos', fuente: 'Texto de las fuentes' };
+const KIND_LABEL: Record<DocKind, string> = { estudio: 'Material de estudio', concepto: 'Conceptos', termino: 'Glosario', pregunta: 'Preguntas', visual: 'Visuales', ciclo: 'Ciclos', fuente: 'Texto de las fuentes' };
 
 let sourceIdx: Awaited<ReturnType<typeof loadSourceIndex>> | undefined;
 
@@ -36,7 +36,7 @@ export default function Search() {
   const groups = (Object.keys(KIND_LABEL) as DocKind[]).map((k) => [k, all.filter((h) => h.kind === k)] as const).filter(([, l]) => l.length);
 
   return (
-    <Page title="Búsqueda" lead="Conceptos, glosario, preguntas, visuales y ciclos. También podés buscar en el texto de las fuentes.">
+    <Page title="Búsqueda" lead="Material de estudio, conceptos, glosario, preguntas, visuales y ciclos. También podés buscar en el texto de las fuentes.">
       <form class="toolbar" role="search" onSubmit={(e) => { e.preventDefault(); go(`#/buscar?q=${encodeURIComponent(q)}`); }}>
         <label class="search-field" style={{ maxWidth: "36rem" }}>
           <span class="sr-only">Buscar</span>

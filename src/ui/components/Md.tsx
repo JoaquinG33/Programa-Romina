@@ -6,7 +6,7 @@ import { norm } from '../../core/text';
 // Renderizador del mini-markdown del contenido: **negrita**, *itálica*, listas «- » y párrafos.
 // Los términos en negrita que existen en el glosario se vuelven enlaces con definición emergente.
 
-function inline(text: string, keyBase: string, glossary: boolean): ComponentChildren[] {
+export function inline(text: string, keyBase: string, glossary: boolean): ComponentChildren[] {
   const out: ComponentChildren[] = [];
   const re = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
   let last = 0;

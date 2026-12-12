@@ -115,9 +115,9 @@ export function UnitTag({ unit, full, lg }: { unit: string; full?: boolean; lg?:
   const u = reg.unitById.get(unit);
   if (!u) return null;
   return (
-    <span class={`unit-tag${lg ? " is-lg" : ""}`} style={{ "--uc": `var(--u-${u.color})` } as Record<string, string>}>
-      <span class="unit-dot" aria-hidden="true" />
-      {u.code} · {full ? u.title : u.short}
+    <span class={`unit-tag${lg ? " is-lg" : ""}`}>
+      <span class="unit-code">{u.code}</span>
+      <span>{full ? u.title : u.short}</span>
     </span>
   );
 }

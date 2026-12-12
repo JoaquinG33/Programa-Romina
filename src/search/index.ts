@@ -1,12 +1,14 @@
 import MiniSearch from 'minisearch';
 import type { Registry } from '../core/registry';
 import { norm, plain } from '../core/text';
+import { chapters } from '../study/registry';
+import { nodeText } from '../study/parse';
 
 // Búsqueda global de texto completo (MiniSearch): insensible a tildes y mayúsculas, con coincidencia por prefijo
 // y tolerancia a erratas (búsqueda difusa). NO es búsqueda semántica: encuentra palabras, no sinónimos ni paráfrasis.
 // Los sinónimos del glosario se indexan junto a cada término para compensar en parte.
 
-export type DocKind = 'concepto' | 'termino' | 'pregunta' | 'visual' | 'ciclo' | 'fuente';
+export type DocKind = 'estudio' | 'concepto' | 'termino' | 'pregunta' | 'visual' | 'ciclo' | 'fuente';
 export interface SearchDoc {
   id: string;
   kind: DocKind;
@@ -33,6 +35,14 @@ export function buildIndex(reg: Registry): { ms: MiniSearch<SearchDoc>; docs: Ma
   for (const c of reg.concepts) {
     const blocks = [c.quick, c.definition, c.plain, ...c.general, ...(c.deep ?? []), c.examples, c.applications, c.misconceptions].filter(Boolean);
     docs.push({ id: `c:${c.id}`, kind: 'concepto', title: c.title, unit: c.unit, href: `#/concepto/${c.id}`, text: [blocks.map((b) => plain(b!.text)).join(' '), (c.keyIdeas ?? []).join(' ')].join(' ') });
+  }
+  // Material de estudio: un documento por apartado, para llevar directo a la sección del capítulo.
+  for (const ch of chapters) {
+    const intro = ch.intro.map(nodeText).join(' ');
+    ch.sections.forEach((sec, i) => {
+      docs.push({ id: `e:${ch.id}:${sec.id}`, kind: 'estudio', title: `${sec.title} · ${ch.title}`, unit: ch.unit, href: `#/estudio/${ch.unit}/${ch.id}?s=${sec.id}`, text: (i === 0 ? intro + ' ' : '') + sec.nodes.map(nodeText).join(' ') });
+    });
+    if (!ch.sections.length) docs.push({ id: `e:${ch.id}`, kind: 'estudio', title: ch.title, unit: ch.unit, href: `#/estudio/${ch.unit}/${ch.id}`, text: intro });
   }
   for (const g of reg.glossary) {
     docs.push({ id: `g:${g.id}`, kind: 'termino', title: g.term, unit: g.unit, href: `#/glosario?t=${g.id}`, text: [g.def, (g.synonyms ?? []).join(' '), g.contrast ?? '', g.example ?? ''].join(' ') });

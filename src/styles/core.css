@@ -747,23 +747,26 @@ td.is-bad {
 }
 .unit-tag {
   display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
+  align-items: baseline;
+  gap: 0.4em;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--ink-2);
+  font-weight: var(--fw-regular);
+  color: var(--muted);
   white-space: nowrap;
+}
+.unit-code {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
 }
 .unit-tag.is-lg {
   font-size: var(--fs-md);
   color: var(--ink);
+  font-weight: var(--fw-semibold);
 }
-.unit-dot {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--uc, var(--muted));
-  flex: none;
+.unit-tag.is-lg .unit-code {
+  color: var(--muted);
+  font-weight: var(--fw-medium);
 }
 .badge {
   display: inline-flex;
@@ -771,18 +774,14 @@ td.is-bad {
   gap: 0.3em;
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
-  padding: 0.1rem 0.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--surface-2);
-  color: var(--ink-2);
+  letter-spacing: 0.01em;
+  color: var(--muted);
   white-space: nowrap;
 }
 .badge-accent {
-  background: var(--accent-soft);
   color: var(--accent-text);
 }
 .badge-warn {
-  background: var(--warn-soft);
   color: var(--warn);
 }
 .prov {
@@ -794,29 +793,12 @@ td.is-bad {
   white-space: nowrap;
   vertical-align: middle;
 }
-.prov-mark {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 2px;
-  background: var(--pc);
-}
-.prov-fuente {
-  --pc: var(--prov-fuente);
-}
-.prov-elaboracion {
-  --pc: var(--prov-elaboracion);
-}
 .prov-complementaria {
-  --pc: var(--prov-complementaria);
+  color: var(--prov-complementaria);
 }
 .prov-verificar {
-  --pc: var(--prov-verificar);
-}
-.prov-complementaria .prov-mark {
-  border-radius: 50%;
-}
-.prov-verificar .prov-mark {
-  transform: rotate(45deg);
+  color: var(--prov-verificar);
+  font-weight: var(--fw-medium);
 }
 html.no-prov .prov,
 html.no-prov .block-meta .prov {
@@ -840,10 +822,7 @@ html.no-prov .block-meta .prov {
   gap: 0.4em;
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
-  padding: 0.1rem 0.55rem 0.1rem 0.45rem;
-  border-radius: var(--radius-pill);
   color: var(--ink-2);
-  background: var(--surface-2);
   white-space: nowrap;
 }
 .lv-badge::before {
@@ -879,7 +858,6 @@ html.no-prov .block-meta .prov {
   --lv-fill: var(--accent);
 }
 .lv-dominado.lv-badge {
-  background: var(--accent-soft);
   color: var(--accent-text);
 }
 .status {
