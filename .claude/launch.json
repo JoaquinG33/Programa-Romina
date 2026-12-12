@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "suite-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 },
+    { "name": "suite-dev-alt", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5176", "--strictPort", "--bypass-lock"], "port": 5176 },
+    { "name": "suite-preview", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4173", "--strictPort"], "port": 4173 }
+  ]
+}

@@ -1,0 +1,652 @@
+/* Diagramas SVG: todo el color sale de variables, así los esquemas funcionan en tema claro y oscuro.
+   La ploidía nunca se comunica solo con color: cada etapa lleva su rótulo (n, 2n, n+n, 3n). */
+
+.viz {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow: visible;
+}
+.viz text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 13px;
+}
+.viz-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+.viz .viz-title {
+  font-size: 15px;
+}
+.viz .viz-label {
+  font-size: 13px;
+}
+.viz .viz-small,
+.viz .viz-key {
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+.viz .viz-key {
+  font-weight: 650;
+}
+.viz-arrowhead {
+  fill: var(--ink-2);
+}
+.viz-flow {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+}
+.viz-edge.is-active .viz-flow {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.viz-guide {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 4;
+}
+.viz-line {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+}
+.viz-line-thin {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 0.9;
+  opacity: 0.8;
+}
+.viz-dot {
+  fill: var(--ink-2);
+}
+.viz-callout {
+  stroke: var(--muted);
+  stroke-width: 0.9;
+  fill: none;
+}
+.viz-bg {
+  fill: var(--surface-2);
+}
+
+/* Nodos de ciclos */
+.viz-node-box {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+.viz-node.is-active .viz-node-box {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.viz-node-chip {
+  stroke: none;
+}
+.viz .viz-node-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.viz .viz-chip-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--surface);
+}
+.viz-event {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+}
+.viz-event.is-key {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.viz .viz-event-text {
+  font-size: 10.5px;
+  fill: var(--ink-2);
+}
+.viz .viz-event-text.is-key {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.viz-event-line {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+.viz-legend .viz-chip {
+  stroke: none;
+}
+
+/* Ploidía */
+/* Formas grandes: relleno suave y borde saturado, para que los rótulos internos se lean en ambos temas. */
+.viz-node-box.pl-n {
+  fill: var(--p-n-soft);
+  stroke: var(--p-n);
+  stroke-width: 1.6;
+}
+.viz-node-box.pl-2n {
+  fill: var(--p-2n-soft);
+  stroke: var(--p-2n);
+  stroke-width: 1.6;
+}
+.viz-node-box.pl-3n {
+  fill: var(--p-3n-soft);
+  stroke: var(--p-3n);
+  stroke-width: 1.6;
+}
+.viz-node-box.pl-nn {
+  fill: var(--p-nn-soft);
+  stroke: var(--p-nn);
+  stroke-width: 1.6;
+}
+.pl-n {
+  fill: var(--p-n);
+}
+.pl-2n {
+  fill: var(--p-2n);
+}
+.pl-3n {
+  fill: var(--p-3n);
+}
+.pl-nn {
+  fill: var(--p-nn);
+}
+.viz .pl-n-text {
+  fill: var(--p-n);
+  font-weight: 650;
+}
+.viz .pl-2n-text {
+  fill: var(--p-2n);
+  font-weight: 650;
+}
+.pl-n-stroke {
+  fill: none;
+  stroke: var(--p-n);
+  stroke-width: 2;
+}
+.pl-2n-stroke {
+  fill: none;
+  stroke: var(--p-2n);
+  stroke-width: 2;
+}
+.viz-arc {
+  fill: none;
+  stroke-width: 7;
+  opacity: 0.85;
+}
+.viz-arc.pl-n {
+  stroke: var(--p-n);
+  fill: none;
+}
+.viz-arc.pl-2n {
+  stroke: var(--p-2n);
+  fill: none;
+}
+.viz-meiosis,
+.viz-fert {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+/* Células y estructuras */
+.viz-cell {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+}
+.viz-chloro {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+  stroke-width: 1.2;
+}
+.viz-chloro-line {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 1;
+}
+.viz-membrane {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+.viz-membrane.m1 {
+  stroke: var(--p-n);
+}
+.viz-membrane.m2 {
+  stroke: var(--p-2n);
+}
+.viz-membrane.m3 {
+  stroke: var(--p-3n);
+}
+.viz-eyespot {
+  fill: var(--bad);
+}
+.viz-matrix {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+}
+.viz-tube {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+.viz-nucleus {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+.viz-nucleus-big {
+  fill: var(--p-3n-soft);
+  stroke: var(--p-3n);
+  stroke-width: 1.4;
+}
+
+/* Ambientes */
+.viz-water {
+  fill: var(--p-n-soft);
+}
+.viz-rock {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+}
+.viz-tide {
+  fill: none;
+  stroke: var(--p-n);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.4;
+}
+.viz-zone {
+  fill: var(--surface);
+  stroke: var(--line);
+  opacity: 0.85;
+}
+
+/* Hongos y líquenes */
+.viz-lichen {
+  fill: var(--p-nn-soft);
+  stroke: var(--p-nn);
+}
+.viz-lichen-stroke {
+  fill: none;
+  stroke: var(--p-nn);
+  stroke-width: 1.4;
+}
+.viz-photobiont {
+  fill: var(--ok);
+}
+.viz-hypha {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.viz-septum {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+/* El basidiocarpo está formado por hifas dicarióticas: se usa el color de n + n. */
+.viz-cap,
+.viz-stipe {
+  fill: var(--p-nn-soft);
+  stroke: var(--p-nn);
+  stroke-width: 1.4;
+}
+.viz-gill {
+  stroke: var(--p-nn);
+  stroke-width: 1.2;
+}
+.viz-ring,
+.viz-volva {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.3;
+}
+.viz-scale {
+  fill: var(--surface);
+  stroke: var(--p-nn);
+  stroke-width: 1;
+}
+.viz-nuc {
+  stroke-width: 1.2;
+}
+.viz-nuc.pl-n {
+  fill: var(--p-n-soft);
+  stroke: var(--p-n);
+}
+.viz-nuc.pl-2n {
+  fill: var(--p-2n-soft);
+  stroke: var(--p-2n);
+}
+.viz-inset {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-dasharray: 4 3;
+}
+
+/* Plantas */
+.viz-stem {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.viz-stem-fill {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+  stroke-width: 1.4;
+}
+.viz-leaf {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+  stroke-width: 1.2;
+}
+.viz-leaf-fill {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+}
+.viz-vasc {
+  fill: none;
+  stroke: var(--s-vasc);
+  stroke-width: 1.8;
+}
+.viz-capsule {
+  fill: var(--p-2n-soft);
+  stroke: var(--p-2n);
+  stroke-width: 1.4;
+}
+.viz-calyptra {
+  fill: var(--p-n-soft);
+  stroke: var(--p-n);
+  stroke-width: 1.4;
+}
+.viz-nucellus {
+  fill: var(--p-2n-soft);
+  stroke: var(--p-2n);
+  stroke-width: 1.2;
+}
+.viz-receptacle {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+.viz-sepal {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+  stroke-width: 1.2;
+}
+.viz-petal {
+  fill: var(--s-petal-soft);
+  stroke: var(--s-petal);
+  stroke-width: 1.2;
+}
+.viz-petal-line {
+  fill: none;
+  stroke: var(--s-petal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.viz-filament {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+.viz-style {
+  stroke: var(--s-carpel);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.viz-insertion {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.viz-anther {
+  fill: var(--warn-soft);
+  stroke: var(--warn);
+  stroke-width: 1.2;
+}
+.viz-pistil {
+  fill: var(--s-carpel-soft);
+  stroke: var(--s-carpel);
+  stroke-width: 1.3;
+}
+.viz-stigma {
+  fill: var(--s-carpel);
+}
+.viz-ovule {
+  fill: var(--surface);
+  stroke: var(--s-carpel);
+  stroke-width: 1.2;
+}
+.viz-tube-pollen {
+  fill: none;
+  stroke: var(--p-n);
+  stroke-width: 2;
+}
+.viz-sperm {
+  fill: var(--p-n);
+}
+
+/* Endosimbiosis: el trazo indica el origen de cada membrana */
+.viz-mem-prok,
+.viz-mem-vac,
+.viz-mem-pm {
+  fill: none;
+  stroke-width: 1.8;
+}
+.viz-mem-prok {
+  stroke: var(--ok);
+}
+.viz-mem-vac {
+  stroke: var(--ink-2);
+  stroke-dasharray: 5 3;
+}
+.viz-mem-pm {
+  stroke: var(--info);
+  stroke-dasharray: 1.5 2.5;
+  stroke-width: 2.2;
+}
+.viz-thylakoid {
+  stroke: var(--ok);
+  stroke-width: 1;
+}
+.viz-prok {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+  stroke-width: 1.4;
+}
+.viz-cell-nucleus {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+
+/* Recursos generales */
+.viz-sep {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.viz .viz-taxon {
+  font-style: italic;
+}
+.viz-bracket {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+.viz-substrate {
+  stroke: var(--s-substrate);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.viz-water-tidal {
+  fill: color-mix(in srgb, var(--p-n-soft) 45%, transparent);
+}
+.viz-tide.is-minor {
+  stroke-dasharray: 2 4;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+.viz-layer {
+  stroke: none;
+}
+.viz-layer.l0,
+.viz-layer.l3 {
+  fill: var(--surface-3);
+}
+.viz-layer.l1 {
+  fill: var(--ok-soft);
+}
+.viz-layer.l2 {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+.viz-hypha-thin {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+}
+.viz-spore-wall {
+  fill: var(--surface-3);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+/* Ciclos ramificados y reproductor */
+.viz-junction {
+  fill: var(--ink);
+}
+.viz .viz-lane-label {
+  font-size: 11px;
+  font-weight: 650;
+  fill: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.viz-node.is-clickable {
+  cursor: pointer;
+}
+.viz-node.is-clickable:hover .viz-node-box {
+  stroke-width: 2.4;
+}
+.viz-edge.is-active .viz-event {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+/* Cladograma */
+.clado-head {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.clado .seg-opt[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--elev-1);
+}
+.clado-branch {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  fill: none;
+}
+.clado-branch.is-on {
+  stroke: var(--accent);
+  stroke-width: 3.4;
+}
+.clado-branch.is-out {
+  stroke: var(--bad);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+}
+.clado-dot,
+.clado-tri {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+}
+.clado-leaf.is-in .clado-dot,
+.clado-leaf.is-in .clado-tri {
+  fill: var(--accent-soft-2);
+  stroke: var(--accent);
+}
+.clado-leaf.is-out .clado-dot,
+.clado-leaf.is-out .clado-tri {
+  fill: var(--bad-soft);
+  stroke: var(--bad);
+  stroke-dasharray: 3 2;
+}
+.viz .clado-x {
+  fill: var(--bad);
+}
+.clado-leaf.is-in text.viz-label {
+  font-weight: 650;
+}
+.clado-mrca {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.clado-verdict {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+}
+.clado-verdict.is-para {
+  border-left-color: var(--bad);
+}
+.clado-verdict p {
+  margin: 0 0 var(--sp-1);
+}
+
+/* Modo cuestionario: antes de responder se ocultan rótulos, colores de ploidía y leyendas.
+   Los rótulos marcados con .viz-keep (p. ej. nombres de etapas en un ciclo) se conservan. */
+.quiz-visual .viz text:not(.viz-keep),
+.quiz-visual.viz text:not(.viz-keep) {
+  display: none;
+}
+.quiz-visual .viz-legend,
+.quiz-visual .viz-callout {
+  display: none;
+}
+.quiz-visual .pl-n,
+.quiz-visual .pl-2n,
+.quiz-visual .pl-3n,
+.quiz-visual .pl-nn,
+.quiz-visual .viz-node-chip {
+  fill: var(--line-strong);
+}
+.quiz-visual .viz-node-box.pl-n,
+.quiz-visual .viz-node-box.pl-2n,
+.quiz-visual .viz-node-box.pl-3n,
+.quiz-visual .viz-node-box.pl-nn {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+}
+.quiz-visual .viz-arc {
+  stroke: var(--line-strong);
+}
+.quiz-visual .pl-n-stroke,
+.quiz-visual .pl-2n-stroke {
+  stroke: var(--ink-2);
+}
+.quiz-visual .viz-chip-text {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .viz text {
+    fill: CanvasText;
+  }
+  .viz-line,
+  .viz-edge,
+  .viz-cell,
+  .viz-node-box {
+    stroke: CanvasText;
+  }
+}

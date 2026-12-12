@@ -1,0 +1,6 @@
+node_modules
+dist
+tools/.cache
+# Índice del texto original de los PDF: se genera localmente (npm run extract) y no se publica (derechos de autor).
+public/sources
+*.log

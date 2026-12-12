@@ -1,0 +1,134 @@
+{
+  "subject": "botanica",
+  "documents": [
+    {
+      "id": "programa",
+      "file": "Contenido.pdf",
+      "short": "Programa UC",
+      "title": "Programa de la Unidad Curricular (ANEP – Consejo de Formación en Educación): competencias y bloques de contenidos",
+      "printedOffset": null
+    },
+    {
+      "id": "nabors-algas",
+      "file": "Algas Nabors.pdf",
+      "short": "Nabors cap. 18",
+      "title": "Nabors, M. W. Introducción a la Botánica. Cap. 18: Algas",
+      "printedOffset": 434
+    },
+    {
+      "id": "izco-algas",
+      "file": "Algas Izco.pdf",
+      "short": "Izco cap. 10",
+      "title": "Izco, J. et al. Botánica. Cap. 10: Algas (T. Gallardo)",
+      "printedOffset": 320
+    },
+    {
+      "id": "raven-algas",
+      "file": "Algas Raven.pdf",
+      "short": "Raven (algas)",
+      "title": "Raven, Evert y Eichhorn. Biología de las Plantas, tomo 1 (Reverté) — capítulo de algas (escaneo)",
+      "printedOffset": 250,
+      "scanned": true,
+      "ocr": true
+    },
+    {
+      "id": "carmona-glosario",
+      "file": "algas_glosario_ilustrado_Carmona_Hernandez_y_Ramirez-1.pdf",
+      "short": "Glosario Carmona",
+      "title": "Carmona, J., Hernández, M. A. y Ramírez, M. Algas… glosario ilustrado (UNAM)",
+      "printedOffset": -3
+    },
+    {
+      "id": "nabors-hongos",
+      "file": "Hongos Nabors.pdf",
+      "short": "Nabors cap. 19",
+      "title": "Nabors, M. W. Introducción a la Botánica. Cap. 19: Hongos",
+      "printedOffset": 456
+    },
+    {
+      "id": "izco-hongos",
+      "file": "Hongos Izco.pdf",
+      "short": "Izco cap. 8",
+      "title": "Izco, J. et al. Botánica. Cap. 8: Hongos (X. Llimona)",
+      "printedOffset": 212
+    },
+    {
+      "id": "raven-hongos",
+      "file": "Hongos Raven.pdf",
+      "short": "Raven (hongos)",
+      "title": "Raven, Evert y Eichhorn. Biología de las Plantas, tomo 1 (Reverté) — capítulo de hongos (escaneo)",
+      "printedOffset": 195,
+      "scanned": true,
+      "ocr": true
+    },
+    {
+      "id": "nabors-briofitas",
+      "file": "Briofitas Nabors.pdf",
+      "short": "Nabors cap. 20",
+      "title": "Nabors, M. W. Introducción a la Botánica. Cap. 20: Briófitos",
+      "printedOffset": 480
+    },
+    {
+      "id": "izco-briofitas",
+      "file": "Briofitas Izco.pdf",
+      "short": "Izco cap. 11",
+      "title": "Izco, J. et al. Botánica. Cap. 11: Briofitas (M. Brugués)",
+      "printedOffset": 372
+    },
+    {
+      "id": "raven-briofitas",
+      "file": "Briofitas Raven.pdf",
+      "short": "Raven (briofitas)",
+      "title": "Raven, Evert y Eichhorn. Biología de las Plantas, tomo 1 (Reverté) — capítulo de briofitas (escaneo)",
+      "printedOffset": 279,
+      "scanned": true,
+      "ocr": true
+    },
+    {
+      "id": "nabors-pteridofitas",
+      "file": "Pteridophytas Nabors.pdf",
+      "short": "Nabors cap. 21",
+      "title": "Nabors, M. W. Introducción a la Botánica. Cap. 21: Plantas vasculares sin semillas",
+      "printedOffset": 498
+    },
+    {
+      "id": "izco-pteridofitas",
+      "file": "Pteridophytas Izco.pdf",
+      "short": "Izco cap. 12",
+      "title": "Izco, J. et al. Botánica. Cap. 12: Helechos (C. Prada)",
+      "printedOffset": 384
+    },
+    {
+      "id": "raven-pteridofitas",
+      "file": "Pteridophytas Raven.pdf",
+      "short": "Raven (pteridofitas)",
+      "title": "Raven, Evert y Eichhorn. Biología de las Plantas, tomo 1 (Reverté) — capítulo de plantas vasculares sin semilla (escaneo)",
+      "printedOffset": 299,
+      "scanned": true,
+      "ocr": true
+    },
+    {
+      "id": "nabors-semillas",
+      "file": "Gimnospermas y Angiospermas Naborns.pdf",
+      "short": "Nabors caps. 22–23",
+      "title": "Nabors, M. W. Introducción a la Botánica. Caps. 22: Gimnospermas y 23: Angiospermas",
+      "printedOffset": 522
+    },
+    {
+      "id": "izco-semillas",
+      "file": "Gimnospermas y Angiospermas Izco.pdf",
+      "short": "Izco cap. 13",
+      "title": "Izco, J. et al. Botánica. Cap. 13: Plantas con semillas (J. A. Devesa)",
+      "printedOffset": 416
+    },
+    {
+      "id": "raven-semillas",
+      "file": "Gimnospermas y Angiospermas Raven.pdf",
+      "short": "Raven (semillas)",
+      "title": "Raven, Evert y Eichhorn. Biología de las Plantas, tomo 1 (Reverté) — capítulos de gimnospermas y angiospermas (escaneo)",
+      "printedOffset": 332,
+      "scanned": true,
+      "ocr": true
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+# Sistema de diseño
+
+**Objetivo:** una herramienta de estudio sobria, cálida y legible para sesiones largas. Sin degradados ni glassmorphism, sin sombras marcadas, sin gamificación infantil (no hay rachas, medallas ni confeti) y sin métricas decorativas: cada número sale del modelo de dominio.
+
+**Divulgación progresiva:** cada vista muestra primero lo que la tarea necesita (una acción principal) y deja los detalles a un clic, en plegables (`.disclosure`, `.more`). Contexto del rediseño en [REDISENO_INTEGRAL_UX_UI.md](REDISENO_INTEGRAL_UX_UI.md).
+
+## Archivos
+| Archivo | Contenido |
+|---|---|
+| `src/styles/tokens.css` | Tokens: color (claro y oscuro), tipografía, espaciado, radios, tamaños, anchos, movimiento, elevación, capas |
+| `src/styles/base.css` | Reset, tipografía base, marco (barra lateral, barra superior, subsecciones), modo foco, modo inmersivo, impresión, `forced-colors` |
+| `src/styles/core.css` | Componentes compartidos (botones, campos, chips, segmentados, plegables, filas, tablas, avisos, insignias, medidores) |
+| `src/styles/components.css` | Estilos propios de cada módulo |
+| `src/styles/viz.css` | Figuras, ciclos y laboratorios |
+| `src/ui/components/Icon.tsx` | Íconos de línea propios (trazo 1,75), siempre `aria-hidden` |
+| `src/ui/nav.ts` | Arquitectura de navegación (`NAV`, `activeLeaf`) |
+
+## Color
+| Token | Claro | Uso |
+|---|---|---|
+| `--bg` | `#fbfaf6` | Fondo crema cálido |
+| `--surface`, `--surface-2`, `--surface-3` | `#fffefb`, `#f3f1ea`, `#eceae2` | Tarjetas, campos y bloques secundarios |
+| `--sidebar`, `--hero` | `#f8f6f0`, `#eef1ea` | Barra lateral y tarjeta de recomendación |
+| `--ink`, `--ink-2`, `--muted` | `#1b1f1c`, `#3b413d`, `#62675f` | Texto (`--muted` ≥ 5:1 sobre todas las superficies) |
+| `--line`, `--line-strong` | `#e6e3da`, `#878b83` | Divisores; bordes de controles (≥ 3:1) |
+| `--accent`, `--accent-hover`, `--accent-soft`, `--accent-text` | `#1f5b3c`, `#174a30`, `#e9efe8`, … | Único acento: acción principal, enlaces, elemento activo |
+| `--focus` | `#1a56c4` | Anillo de foco, distinto del acento para no confundirse con un estado |
+| `--ok`, `--bad`, `--warn`, `--info` (+ `-soft`) | | Estados, siempre acompañados de texto o símbolo (✓ ✗) |
+
+- **Tema oscuro** con los mismos nombres de token; «sistema» sigue `prefers-color-scheme` en vivo.
+- **Ploidía** (figuras, ciclos y laboratorios): n `--p-n`, 2n `--p-2n`, 3n `--p-3n`, n+n `--p-nn`.
+- **Procedencia** y **unidades** (`--u-*`): colores apagados, siempre con texto.
+
+## Tipografía
+- **Onest Variable** para interfaz y lectura (`--font-ui`, `--font-read`), empaquetada con la app y precacheada para uso sin conexión.
+- **Escala** (toda multiplicada por `--font-scale`, de 87,5 % a 150 % en Ajustes): `--fs-xs` 12 · `--fs-sm` 14 · `--fs-md` 16 · `--fs-read` 18 · `--fs-lg` 19 · `--fs-xl` 26 · `--fs-2xl` 34 px.
+- **Pesos** 400, 500, 600 y 650. **Interlineado:** 1,2 en títulos, 1,5 en la interfaz y 1,68 en lectura, con una medida de 68 caracteres.
+
+## Espacio, forma y tamaño
+- **Espaciado:** `--sp-1` a `--sp-8` (4, 8, 12, 16, 24, 32, 48 y 64 px).
+- **Radios:** 6 (`--radius-sm`), 10 (`--radius`), 14 (`--radius-lg`) y píldora.
+- **Controles:** 40 px (`--ctl-h`), 32 px (`-sm`) y 48 px (`-lg`). Ningún objetivo táctil mide menos de 24 px (WCAG 2.5.8).
+- **Anchos:** contenido de trabajo 75 rem, actividades centradas 46 rem, lectura 68 ch, barra lateral 14,5 rem y riel 4,25 rem.
+- **Elevación:** bordes de 1 px por defecto. `--elev-1` y `--elev-2` solo para el cajón móvil y elementos flotantes.
+
+## Movimiento
+- Duraciones de 160 ms y 240 ms con una sola curva (`--ease`).
+- Con `prefers-reduced-motion`, o con «Movimiento: reducido» en Ajustes, se anulan transiciones y animaciones. Los ciclos siguen disponibles paso a paso.
+
+## Puntos de quiebre
+| Ancho | Marco |
+|---|---|
+| ≥ 1180 px | Barra lateral completa con subsecciones bajo la categoría activa |
+| < 1180 px | Riel de íconos más franja de pestañas de subsecciones |
+| < 860 px | Menú desplegable (cajón) y barra superior compacta |
+| < 640 y < 560 px | Ajustes por módulo: tarjetas en una columna, tablas compactas |
+
+## Navegación
+Inicio · Temario · Práctica · Recursos · Organizar · Ajustes. Las rutas no cambiaron; `activeLeaf()` decide la categoría y la subsección actuales (`aria-current`). Modo foco (Alt+F) y modo inmersivo durante el simulacro.
+
+## Componentes
+| Componente | Clase o componente | Regla |
+|---|---|---|
+| Botón | `.btn` + `primary` · `ghost` · `quiet` · `danger` · `sm` · `lg` · `block` | Una sola acción primaria por vista |
+| Segmentado | `Seg` (`.seg`) | Opciones cortas y excluyentes; es un grupo de radios accesible |
+| Chips de unidades | `UnitChips` (`.chip-check`) | Vacío significa «todas» |
+| Plegable | `.disclosure` (bloque), `.more` (en línea) | Lo secundario; se abre solo si hay algo activo dentro |
+| Filas | `.rows` › `.row-link` (`.row-icon`, `.row-main`, `.row-meta` con el chevron dentro) | Listas navegables escaneables |
+| Barra de sesión | `.session-bar` | Progreso, «i de n», Terminar |
+| Cifras | `.facts` | Número grande sobre una etiqueta |
+| Nivel de dominio | `.lv-badge`, `.lv-dot` | El círculo se llena según el nivel, siempre con el nombre del nivel |
+| Medidor | `.meter` | Solo valores del modelo, con su número |
+| Estado | `.status` + `status-*` | Solo en la píldora: no usar estas clases en contenedores |
+| Aviso | `.notice` (`info`, `warn`, `ok`, `bad`) | Varios avisos del mismo tipo se agrupan en uno con lista |
+| Tabla | `.table` (`num`, `ctr`, `dense`, `plain`), `.table-wrap` | Con `caption` (visible o `sr-only`) y `scope` |
+| Página | `Page` (`crumbs`, `narrow`, `wide`, `actions`) | Migas en las vistas de detalle |
+| Vacío | `Empty` / `.empty` | Explica qué falta y ofrece la acción para empezar |
+| Pregunta | `QuestionView` | Tras corregir: «✓ Correcta», «✗ Incorrecta», «✓ Faltó marcar» |
+| Figura | `VisualFigure` | SVG más pie con procedencia y referencias |
+
+## Accesibilidad (WCAG 2.2 AA)
+- **Contraste:** script sobre 2.428 elementos de texto en 19 vistas, en ambos temas, con 0 por debajo de 4,5:1 (3:1 en texto grande). Bordes de control a 3,3:1 en claro y 3,8:1 en oscuro.
+- **Foco visible** con `:focus-visible` (contorno `--focus`). El cajón móvil lleva el foco a la sección actual y lo devuelve al botón de menú al cerrarse con Escape.
+- «Saltar al contenido», regiones `nav`, `main` y `header`; `aria-current` en la navegación, `aria-pressed` en los nodos del mapa, `aria-live` en la retroalimentación y en el audio.
+- Etiquetas del riel ocultas solo visualmente, así que se siguen anunciando.
+- **Atajos:** `/` va a la búsqueda, Alt+F activa el modo foco, Escape cierra el menú o la selección del mapa; las tarjetas se califican con 1–4.
+- **Figuras SVG** con `role="img"`, `<title>` y `<desc>`. Con `forced-colors`, colores del sistema.
+- **Pendiente:** prueba con lector de pantalla real.
+
+## Reglas de contenido visual
+- Los esquemas son propios, no copian figuras de los libros y citan las páginas en que se basan.
+- En modo pregunta se ocultan los rótulos que darían la respuesta y se neutraliza el color de ploidía.
+- Hay una comprobación automática de rótulos superpuestos o fuera del lienzo, pasada sobre las 19 figuras y los 11 ciclos.

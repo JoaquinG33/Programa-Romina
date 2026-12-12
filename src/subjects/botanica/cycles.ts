@@ -1,0 +1,158 @@
+import type { LifeCycle } from '../../core/types';
+import { r } from '../../core/content-helpers';
+
+// Ciclos de vida: alimentan el reproductor de animaciones (con subtítulos y transcripción)
+// y el laboratorio de ciclos. Cada etapa está respaldada por las páginas citadas en `refs`.
+
+export const cycles: LifeCycle[] = [
+  {
+    id: 'anim-chlamydomonas', unit: 'algas', title: 'Ciclo de Chlamydomonas', organism: 'Chlamydomonas', kind: 'haplóntico (meiosis zigótica)',
+    summary: 'Alga verde unicelular: todo el ciclo es haploide salvo el zigoto, que hace meiosis al germinar.',
+    concepts: ['alg-ciclos', 'alg-clorofitas'], prov: 'fuente', refs: [r('nabors-algas', 16), r('nabors-algas', 17, 'Fig. 18.14'), r('izco-algas', 10)],
+    simplifications: 'Se muestra solo la reproducción sexual. En la asexual, las células hijas formadas por mitosis son zoosporas que maduran directamente en células adultas (Nabors, Fig. 18.14).',
+    stages: [
+      { id: 'adulta', label: 'Célula adulta', ploidy: 'n', generation: 'unicelular', caption: 'Célula haploide con dos flagelos, un cloroplasto y mancha ocular.' },
+      { id: 'gametos', label: 'Isogametos + y –', ploidy: 'n', event: 'mitosis', caption: 'Una célula madura se divide por mitosis (hasta 16 células hijas) que actúan como isogametos. Todos los gametos de una célula son del mismo tipo de unión, + o –; no se habla de masculino y femenino.' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', caption: 'Un gameto + se fusiona con uno –: el zigoto es la única célula diploide del ciclo.' },
+      { id: 'zigospora', label: 'Zigospora', ploidy: '2n', caption: 'El zigoto desarrolla una pared gruesa y resiste condiciones desfavorables.' },
+      { id: 'meiosporas', label: 'Cuatro células haploides', ploidy: 'n', event: 'meiosis', caption: 'Dentro de la zigospora ocurre la meiosis (meiosis zigótica): cuatro células haploides flageladas, dos de cada tipo de unión, que maduran en células adultas.' },
+    ],
+  },
+  {
+    id: 'anim-ulva', unit: 'algas', title: 'Ciclo de Ulva (lechuga de mar)', organism: 'Ulva', kind: 'haplodiplóntico isomorfo (meiosis espórica)',
+    summary: 'Gametofito y esporofito son talos laminares de igual aspecto pero distinta ploidía.',
+    concepts: ['alg-ciclos', 'alg-clorofitas'], prov: 'fuente', refs: [r('nabors-algas', 18), r('nabors-algas', 19, 'Fig. 18.16'), r('izco-algas', 43)],
+    stages: [
+      { id: 'esporofito', label: 'Esporofito', ploidy: '2n', generation: 'esporofito', caption: 'Talo laminar de dos capas de células; diploide.' },
+      { id: 'zoosporas', label: 'Zoosporas tetraflageladas', ploidy: 'n', event: 'meiosis', caption: 'Por meiosis el esporofito forma zoosporas con cuatro flagelos.' },
+      { id: 'gametofitos', label: 'Gametofitos + y –', ploidy: 'n', event: 'germinacion', generation: 'gametofito', caption: 'Cada zoospora crece en un gametofito del mismo aspecto que el esporofito (isomorfo).' },
+      { id: 'gametos', label: 'Gametos biflagelados', ploidy: 'n', event: 'mitosis', caption: 'Los gametofitos producen gametos por mitosis (isogametos según Nabors; anisogamia en Ulva rigida según Izco).' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', caption: 'La fusión de gametos de distinto tipo forma el zigoto, que crece en un nuevo esporofito.' },
+    ],
+  },
+  {
+    id: 'anim-laminaria', unit: 'algas', title: 'Ciclo de Laminaria', organism: 'Laminaria', kind: 'haplodiplóntico heteromorfo (meiosis espórica)',
+    summary: 'Esporofito grande y visible; gametofitos microscópicos; oogamia.',
+    concepts: ['alg-ciclos', 'alg-feofitas'], prov: 'fuente', refs: [r('nabors-algas', 13), r('nabors-algas', 14, 'Fig. 18.12')],
+    stages: [
+      { id: 'esporofito', label: 'Esporofito grande', ploidy: '2n', generation: 'esporofito', caption: 'El quelpo visible (rizoide, cauloide y filoides) es el esporofito diploide.' },
+      { id: 'zoosporas', label: 'Zoosporas', ploidy: 'n', event: 'meiosis', caption: 'En esporangios de los filoides la meiosis produce zoosporas haploides.' },
+      { id: 'gametofitos', label: 'Gametofitos microscópicos ♂ y ♀', ploidy: 'n', event: 'germinacion', generation: 'gametofito', caption: 'Las zoosporas originan gametofitos masculinos y femeninos diminutos.' },
+      { id: 'gametos', label: 'Espermatozoide y ovocélula', ploidy: 'n', event: 'mitosis', caption: 'El anteridio libera un espermatozoide; el oogonio contiene una ovocélula (oogamia).' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', caption: 'La ovocélula fecundada queda adherida al gametofito femenino y crece en un nuevo esporofito.' },
+    ],
+  },
+  {
+    id: 'anim-polysiphonia', unit: 'algas', title: 'Ciclo trigenético de un alga roja (Polysiphonia)', organism: 'Polysiphonia', kind: 'trigenético',
+    summary: 'Tres fases: gametofito (n), carposporofito (2n) sobre el gametofito femenino y tetrasporofito (2n). Sin células flageladas.',
+    concepts: ['alg-ciclos', 'alg-rodofitas'], prov: 'fuente', refs: [r('nabors-algas', 15), r('izco-algas', 37, 'Fig. 10-49')],
+    stages: [
+      { id: 'tetrasporofito', label: 'Tetrasporofito', ploidy: '2n', generation: 'esporofito', caption: 'Fase diploide de vida libre, de aspecto similar al gametofito en Polysiphonia.' },
+      { id: 'tetrasporas', label: 'Tetrásporas', ploidy: 'n', event: 'meiosis', caption: 'Por meiosis se forman tetrásporas haploides, sin flagelos.' },
+      { id: 'gametofitos', label: 'Gametofitos ♂ y ♀', ploidy: 'n', event: 'germinacion', generation: 'gametofito', caption: 'Las tetrásporas originan gametofitos masculinos y femeninos.' },
+      { id: 'espermacios', label: 'Espermacios y carpogonio', ploidy: 'n', event: 'mitosis', caption: 'Los espermacios, no flagelados, son llevados por las corrientes hasta el gameto femenino.' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', caption: 'La fecundación ocurre sobre el gametofito femenino.' },
+      { id: 'carposporofito', label: 'Carposporofito', ploidy: '2n', event: 'mitosis', generation: 'esporofito', caption: 'Por mitosis el zigoto forma el carposporofito, que vive sobre el gametofito femenino y amplifica cada fecundación.' },
+      { id: 'carposporas', label: 'Carpósporas', ploidy: '2n', event: 'liberacion', caption: 'Las carpósporas diploides se liberan y crecen en nuevos tetrasporofitos.' },
+    ],
+  },
+  {
+    id: 'anim-rhizopus', unit: 'hongos', title: 'Ciclo de Rhizopus (moho del pan)', organism: 'Rhizopus', kind: 'haplonte con zigosporangio',
+    summary: 'Micelio haploide; la fase diploide se limita a los núcleos del zigosporangio.',
+    concepts: ['hon-quitridios-zigos', 'hon-ciclo-general'], prov: 'fuente', refs: [r('nabors-hongos', 6, 'Fig. 19.5'), r('nabors-hongos', 7, 'Fig. 19.6')],
+    simplifications: 'Se muestra la reproducción sexual. La asexual (esporangios que liberan esporas n sobre el mismo micelio) se menciona en la primera etapa.',
+    stages: [
+      { id: 'micelio', label: 'Micelios + y –', ploidy: 'n', caption: 'Micelios haploides cenocíticos con estolones y rizoides; se reproducen también por esporangios asexuales.' },
+      { id: 'gametangios', label: 'Gametangios multinucleados', ploidy: 'n', caption: 'Hifas de distinto tipo se atraen químicamente y cada una forma un gametangio.' },
+      { id: 'zigosporangio', label: 'Zigosporangio', ploidy: 'n+n', event: 'plasmogamia', caption: 'La fusión de los gametangios (plasmogamia) forma un zigosporangio de pared gruesa.' },
+      { id: 'cariogamia', label: 'Núcleos diploides', ploidy: '2n', event: 'cariogamia', caption: 'Dentro del zigosporangio los núcleos se fusionan (cariogamia).' },
+      { id: 'esporas', label: 'Esporangióforo y esporas', ploidy: 'n', event: 'meiosis', caption: 'Los núcleos diploides hacen meiosis; al germinar, la zigóspora forma un esporangióforo y, tras mitosis, el esporangio libera esporas haploides.' },
+    ],
+  },
+  {
+    id: 'anim-ascomiceto', unit: 'hongos', title: 'Ciclo de un ascomiceto', organism: 'Ascomiceto (hongo copa)', kind: 'haplodicariótico',
+    summary: 'Plasmogamia y cariogamia separadas por una fase dicariótica breve dentro del ascocarpo; ocho ascosporas por asca.',
+    concepts: ['hon-ascomicetos', 'hon-ciclo-general'], prov: 'fuente', refs: [r('nabors-hongos', 9), r('nabors-hongos', 10, 'Fig. 19.8'), r('izco-hongos', 15)],
+    simplifications: 'Se omite el bucle asexual (conidióforos y conidios n), que en la Fig. 19.8 parte del mismo micelio haploide.',
+    stages: [
+      { id: 'micelio', label: 'Micelio haploide', ploidy: 'n', caption: 'Hifas septadas haploides; reproducción asexual por conidios.' },
+      { id: 'gametangios', label: 'Ascogonio y anteridio', ploidy: 'n', caption: 'Se forman gametangios: el ascogonio (con tricogina) y el anteridio.' },
+      { id: 'dicarioticas', label: 'Hifas dicarióticas', ploidy: 'n+n', event: 'plasmogamia', caption: 'Los núcleos del anteridio pasan al ascogonio (plasmogamia) y crecen hifas con dos núcleos por célula.' },
+      { id: 'ascocarpo', label: 'Ascocarpo', ploidy: 'n+n', caption: 'Hifas dicarióticas y haploides forman el cuerpo fructífero (ascoma).' },
+      { id: 'asca', label: 'Asca joven', ploidy: '2n', event: 'cariogamia', caption: 'En la punta de las hifas dicarióticas los dos núcleos se fusionan: única célula diploide.' },
+      { id: 'ascosporas', label: 'Ocho ascosporas', ploidy: 'n', event: 'meiosis', caption: 'En el asca, meiosis (cuatro núcleos haploides) y luego una mitosis: ocho ascosporas en fila.' },
+    ],
+  },
+  {
+    id: 'anim-basidiomiceto', unit: 'hongos', title: 'Ciclo de una seta (basidiomiceto)', organism: 'Seta', kind: 'haplodicariótico con fase dicariótica dominante',
+    summary: 'El micelio dicariótico es la fase dominante y forma el basidiocarpo; el núcleo diploide existe solo en el basidio joven.',
+    concepts: ['hon-basidiomicetos', 'hon-ciclo-general'], prov: 'fuente', refs: [r('nabors-hongos', 14), r('nabors-hongos', 15, 'Fig. 19.12'), r('izco-hongos', 43)],
+    stages: [
+      { id: 'primarios', label: 'Micelios primarios', ploidy: 'n', caption: 'Basidiósporas germinan en micelios haploides de distinto tipo de apareamiento.' },
+      { id: 'dicariotico', label: 'Micelio dicariótico', ploidy: 'n+n', event: 'plasmogamia', generation: 'dicariofito', caption: 'La fusión de hifas compatibles (plasmogamia) origina un micelio con dos núcleos por célula, mantenidos por fíbulas.' },
+      { id: 'basidiocarpo', label: 'Basidiocarpo', ploidy: 'n+n', caption: 'El micelio dicariótico forma la seta: píleo, estípite y laminillas con himenio.' },
+      { id: 'basidio', label: 'Basidio joven', ploidy: '2n', event: 'cariogamia', caption: 'En el basidio los dos núcleos se fusionan: única célula diploide del ciclo.' },
+      { id: 'basidiosporas', label: 'Cuatro basidiósporas', ploidy: 'n', event: 'meiosis', caption: 'Meiosis: cuatro basidiósporas en los esterigmas, liberadas al aire.' },
+    ],
+  },
+  {
+    id: 'anim-musgo', unit: 'briofitas', title: 'Ciclo de un musgo', organism: 'Musgo (Polytrichum)', kind: 'alternancia con gametofito dominante',
+    summary: 'El gametofito folioso es la planta verde; el esporofito crece sobre él y depende de él.',
+    concepts: ['bri-alternancia', 'bri-musgos'], prov: 'fuente', refs: [r('nabors-briofitas', 6, 'Fig. 20.3'), r('nabors-briofitas', 15), r('izco-briofitas', 3)],
+    stages: [
+      { id: 'espora', label: 'Espora', ploidy: 'n', caption: 'Espora haploide dispersada por el viento.' },
+      { id: 'protonema', label: 'Protonema', ploidy: 'n', event: 'germinacion', generation: 'gametofito', caption: 'La espora germina en un filamento verde ramificado que forma yemas.' },
+      { id: 'gametofito', label: 'Gametofito folioso', ploidy: 'n', event: 'mitosis', generation: 'gametofito', caption: 'De las yemas crece la planta verde con caulidio, filidios y rizoides.' },
+      { id: 'gametangios', label: 'Anteridios y arquegonios', ploidy: 'n', event: 'mitosis', generation: 'gametofito', caption: 'En el ápice se forman gametangios; los gametos se producen por mitosis.' },
+      { id: 'zigoto', label: 'Zigoto en el arquegonio', ploidy: '2n', event: 'fecundacion', caption: 'Los espermatozoides nadan en una película de agua hasta la ovocélula.' },
+      { id: 'esporofito', label: 'Esporofito: pie, seta y cápsula', ploidy: '2n', event: 'mitosis', generation: 'esporofito', caption: 'El embrión crece sobre el gametofito; la caliptra (n) cubre la cápsula.' },
+      { id: 'meiosis', label: 'Esporas en la cápsula', ploidy: 'n', event: 'meiosis', caption: 'Meiosis en la cápsula; al caer el opérculo, el peristoma regula la salida de esporas.' },
+    ],
+  },
+  {
+    id: 'anim-helecho', unit: 'pteridofitas', title: 'Ciclo de un helecho homospórico', organism: 'Helecho', kind: 'alternancia con generaciones independientes; esporofito dominante',
+    summary: 'Esporofito y protalo son independientes; la fecundación requiere agua.',
+    concepts: ['pte-ciclo-helecho'], prov: 'fuente', refs: [r('nabors-pteridofitas', 19), r('nabors-pteridofitas', 20, 'Fig. 21.19'), r('izco-pteridofitas', 6)],
+    stages: [
+      { id: 'esporofito', label: 'Esporofito con soros', ploidy: '2n', generation: 'esporofito', caption: 'La planta con frondes es el esporofito; en el envés hay soros de esporangios.' },
+      { id: 'esporas', label: 'Esporas', ploidy: 'n', event: 'meiosis', caption: 'Meiosis en los esporangios; el anillo se seca y lanza las esporas.' },
+      { id: 'protalo', label: 'Protalo', ploidy: 'n', event: 'germinacion', generation: 'gametofito', caption: 'Gametofito cordiforme, verde, de una capa de células e independiente.' },
+      { id: 'gametangios', label: 'Anteridios y arquegonios', ploidy: 'n', event: 'mitosis', generation: 'gametofito', caption: 'El protalo forma gametangios; los espermatozoides son pluriflagelados.' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', caption: 'Con agua, el espermatozoide llega al arquegonio y fecunda la ovocélula.' },
+      { id: 'joven', label: 'Esporofito joven', ploidy: '2n', event: 'mitosis', generation: 'esporofito', caption: 'El embrión crece sobre el protalo, se independiza y el protalo muere.' },
+    ],
+  },
+  {
+    id: 'anim-pino', unit: 'gimnospermas', title: 'Ciclo del pino', organism: 'Pinus', kind: 'heterospórico con gametofitos dependientes',
+    summary: 'Gametofitos reducidos dentro del esporofito; dos vías, masculina y femenina, que convergen en la fecundación ≈15 meses después de la polinización, sin agua externa.',
+    concepts: ['gim-ciclo-pino'], prov: 'fuente', refs: [r('nabors-semillas', 8), r('nabors-semillas', 9, 'Fig. 22.5'), r('nabors-semillas', 10)],
+    simplifications: 'Las vías masculina y femenina transcurren en paralelo; el orden de los pasos dentro de la animación no indica cuál ocurre antes. Se omiten la poliembrionía y el detalle de los conos.',
+    stages: [
+      { id: 'arbol', label: 'Árbol adulto', ploidy: '2n', generation: 'esporofito', caption: 'Esporofito monoico con conos polínicos y conos ovulíferos.' },
+      { id: 'microsporas', label: 'Micrósporas', ploidy: 'n', event: 'meiosis', lane: 'micro', caption: 'Vía masculina, en los conos polínicos: cada microsporocito (2n) de los microsporangios hace meiosis y forma cuatro micrósporas.' },
+      { id: 'polen', label: 'Grano de polen', ploidy: 'n', event: 'mitosis', lane: 'micro', generation: 'gametofito', caption: 'Gametofito masculino de cuatro células (dos protálicas, la generativa y la del tubo) con dos sacos aeríferos.' },
+      { id: 'polinizacion', label: 'Polinización', ploidy: 'n', event: 'liberacion', lane: 'micro', caption: 'El viento lleva el polen a la gota de polinización; al evaporarse, el polen entra por el micrópilo y germina sobre la nucela.' },
+      { id: 'megaspora', label: 'Megáspora funcional', ploidy: 'n', event: 'meiosis', lane: 'mega', from: ['arbol'], caption: 'Vía femenina, en el óvulo de la escama ovulífera: un mes después de la polinización, el megasporocito (2n) hace meiosis; sobrevive la megáspora más lejana al micrópilo y las otras tres degeneran.' },
+      { id: 'megagametofito', label: 'Megagametofito con arquegonios', ploidy: 'n', event: 'mitosis', lane: 'mega', generation: 'gametofito', caption: 'En cerca de un año madura y forma entre dos y cinco arquegonios cerca del micrópilo, cada uno con una ovocélula.' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', from: ['polinizacion', 'megagametofito'], caption: 'Las dos vías convergen: unos 15 meses tras la polinización, el tubo polínico lleva dos células espermáticas a un arquegonio y una fecunda la ovocélula (fecundación simple).' },
+      { id: 'semilla', label: 'Semilla', ploidy: '2n', event: 'mitosis', caption: 'El embrión (2n) queda rodeado por la reserva del megagametofito (n) y la testa (2n), que deriva del tegumento; las semillas se dispersan el segundo otoño tras la polinización y germinan en un esporofito joven.' },
+    ],
+  },
+  {
+    id: 'anim-angiosperma', unit: 'angiospermas', title: 'Ciclo de una angiosperma', organism: 'Planta con flores', kind: 'heterospórico con doble fecundación',
+    summary: 'Dos vías, masculina (antera → polen) y femenina (óvulo → saco embrionario), que convergen en la doble fecundación: zigoto (2n) y endosperma (3n).',
+    concepts: ['ang-ciclo', 'ang-doble-fecundacion'], prov: 'fuente', refs: [r('nabors-semillas', 25), r('nabors-semillas', 26, 'Fig. 23.1'), r('nabors-semillas', 27)],
+    simplifications: 'Las vías masculina y femenina transcurren en paralelo, y zigoto y endosperma se forman a la vez: el orden de los pasos de la animación es solo de lectura. Como en la Fig. 23.1, no se muestra la estructura del fruto.',
+    stages: [
+      { id: 'planta', label: 'Planta con flores', ploidy: '2n', generation: 'esporofito', caption: 'Esporofito dominante; la flor porta estambres y carpelos.' },
+      { id: 'microsporas', label: 'Micrósporas en la antera', ploidy: 'n', event: 'meiosis', lane: 'micro', caption: 'Vía masculina: en los microsporangios (sacos polínicos) de la antera, cada microsporocito (2n) hace meiosis y forma cuatro micrósporas.' },
+      { id: 'polen', label: 'Grano de polen', ploidy: 'n', event: 'mitosis', lane: 'micro', generation: 'gametofito', caption: 'Microgametofito: célula del tubo + célula generativa, que por mitosis dará dos células espermáticas.' },
+      { id: 'megaspora', label: 'Megáspora funcional', ploidy: 'n', event: 'meiosis', lane: 'mega', from: ['planta'], caption: 'Vía femenina: en el óvulo, dentro del ovario, el megasporocito (2n) de la nucela hace meiosis; de las cuatro megásporas sobrevive la más lejana al micrópilo.' },
+      { id: 'saco', label: 'Saco embrionario', ploidy: 'n', event: 'mitosis', lane: 'mega', generation: 'gametofito', caption: 'Megagametofito: en unas dos terceras partes de las especies, ocho núcleos en siete células (ovocélula, 2 sinérgidas, 3 antípodas y célula central con 2 núcleos polares).' },
+      { id: 'polinizacion', label: 'Polinización y tubo polínico', ploidy: 'n', event: 'liberacion', lane: 'micro', from: ['polen'], caption: 'El polen llega al estigma y germina; el tubo crece por el estilo, entra por el micrópilo y libera dos células espermáticas en una sinérgida.' },
+      { id: 'zigoto', label: 'Zigoto', ploidy: '2n', event: 'fecundacion', from: ['polinizacion', 'saco'], caption: 'Doble fecundación (1): una célula espermática fecunda la ovocélula y forma el zigoto, que dará el embrión.' },
+      { id: 'endosperma', label: 'Endosperma', ploidy: '3n', event: 'fecundacion', from: ['polinizacion', 'saco'], caption: 'Doble fecundación (2), en el mismo momento: la otra célula espermática se une a los dos núcleos polares y forma el núcleo triploide del endosperma, que nutre al embrión.' },
+      { id: 'semilla', label: 'Semilla dentro del fruto', ploidy: '2n', event: 'mitosis', from: ['zigoto', 'endosperma'], caption: 'El óvulo madura en semilla: embrión (2n), endosperma (3n) y testa (2n); el ovario se convierte en fruto. La semilla germina en un nuevo esporofito.' },
+    ],
+  },
+];
