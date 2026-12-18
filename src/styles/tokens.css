@@ -7,17 +7,18 @@
   /* Tipografía ------------------------------------------------------------ */
   --font-scale: 1;
   --font-ui: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-read: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --font-read: var(--font-serif);
   --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
 
   /* Escala tipográfica (1.125–1.2), multiplicada por la preferencia de tamaño de letra */
   --fs-xs: calc(0.75rem * var(--font-scale)); /* 12 px: metadatos mínimos */
   --fs-sm: calc(0.875rem * var(--font-scale)); /* 14 px: texto secundario */
   --fs-md: calc(1rem * var(--font-scale)); /* 16 px: cuerpo de interfaz */
-  --fs-read: calc(1.125rem * var(--font-scale)); /* 18 px: lectura larga */
+  --fs-read: calc(1.1875rem * var(--font-scale)); /* 19 px: lectura larga */
   --fs-lg: calc(1.1875rem * var(--font-scale)); /* 19 px: subtítulos */
   --fs-xl: calc(1.625rem * var(--font-scale)); /* 26 px: títulos de sección */
-  --fs-2xl: calc(2.125rem * var(--font-scale)); /* 34 px: título de página */
+  --fs-2xl: calc(clamp(2rem, 1.5rem + 1.3vw, 2.75rem) * var(--font-scale)); /* 32–44 px: título de página */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
@@ -38,8 +39,8 @@
 
   /* Forma ----------------------------------------------------------------- */
   --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
   --border-w: 1px;
 
@@ -51,12 +52,11 @@
   --icon-sm: 1rem;
 
   /* Anchuras de contenido ------------------------------------------------- */
-  /* Lectura: unos 70 caracteres por línea con Onest a 18 px. En rem y no en ch: el «0» de Onest es ancho
-     y 68ch daba líneas de casi 90 caracteres. Escala con el tamaño de letra elegido en Ajustes. */
+  /* La columna de lectura crece con el tamaño de letra elegido en Ajustes. */
   --measure: calc(37rem * var(--font-scale));
   --content-w: 75rem; /* páginas de trabajo */
   --content-narrow: 46rem; /* formularios, actividades centradas */
-  --nav-w: 14.5rem;
+  --nav-w: 15rem;
   --nav-rail-w: 4.25rem;
   /* Puntos de ruptura (documentados; las media queries usan los valores literales):
      móvil < 640 px · tableta < 860 px (menú desplegable) · escritorio compacto < 1180 px (barra contraída) */
@@ -80,28 +80,28 @@
 [data-theme='light'] {
   color-scheme: light;
   /* Superficies */
-  --bg: #fbfaf6; /* fondo principal: crema muy suave */
-  --surface: #fffefb; /* tarjetas */
-  --surface-2: #f3f1ea; /* superficies secundarias, filas en hover */
-  --surface-3: #eceae2;
-  --sidebar: #f8f6f0;
+  --bg: #fcfcf9; /* fondo principal: crema muy suave */
+  --surface: #ffffff; /* tarjetas */
+  --surface-2: #f0f2ed; /* superficies secundarias, filas en hover */
+  --surface-3: #e5eae4;
+  --sidebar: #f0f4ef;
   /* Texto */
-  --ink: #1b1f1c; /* negro suave */
+  --ink: #192e29; /* negro suave */
   --ink-2: #3b413d;
   --ink-read: var(--ink); /* texto de lectura larga */
   --muted: #62675f; /* gris neutro cálido (5.6:1 sobre --bg) */
   /* Líneas */
-  --line: #e6e3da;
+  --line: #dee4de;
   --line-strong: #878b83; /* bordes de controles: 3,3:1 sobre --bg, 3,1:1 sobre --surface-2 */
   --track: #e8e6df; /* pista de barras de progreso */
   /* Acento botánico */
-  --accent: #1f5b3c;
-  --accent-hover: #174a30;
+  --accent: #15594c;
+  --accent-hover: #104338;
   --accent-ink: #ffffff;
-  --accent-soft: #e9efe8; /* seleccionado: verde desaturado y claro */
-  --accent-soft-2: #dde7dc;
-  --accent-text: #1f5b3c;
-  --hero: #eef1ea;
+  --accent-soft: #dcebe2; /* seleccionado: verde desaturado y claro */
+  --accent-soft-2: #cddfd6;
+  --accent-text: #15594c;
+  --hero: #e2eee4;
   --focus: #1a56c4;
   /* Estados */
   --ok: #26663f;

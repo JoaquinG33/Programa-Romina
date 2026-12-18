@@ -28,14 +28,16 @@ function recSubject(r: Recommendation): string {
   return m ? m[1] : r.title;
 }
 
-const QUICK = [
-  { href: '#/biblioteca', label: 'Explicaciones' },
-  { href: '#/visuales', label: 'Visuales' },
-  { href: '#/animaciones', label: 'Animaciones' },
-  { href: '#/audio', label: 'Audio' },
-  { href: '#/laboratorios', label: 'Laboratorios' },
-  { href: '#/examen', label: 'Simulador' },
-  { href: '#/feynman', label: 'Método Feynman' },
+const paths = [
+  { title: 'Estudiar', icon: 'bookOpen', links: [
+    ['Material de estudio', 'estudio'], ['Animaciones', 'animaciones'], ['Audio', 'audio'], ['Tarjetas', 'tarjetas'],
+  ] },
+  { title: 'Consultar', icon: 'book', links: [
+    ['Explicaciones por unidad', 'biblioteca'], ['Glosario', 'glosario'], ['Mapa de conocimiento', 'mapa'], ['Biblioteca visual', 'visuales'],
+  ] },
+  { title: 'Practicar', icon: 'target', links: [
+    ['Cuestionarios', 'practica'], ['Laboratorios', 'laboratorios'], ['Simulador de examen', 'examen'], ['Método Feynman', 'feynman'],
+  ] },
 ];
 
 export default function Dashboard() {
@@ -51,18 +53,18 @@ export default function Dashboard() {
 
   const lead =
     daysToExam !== null && daysToExam >= 0
-      ? `Tu espacio de estudio para Botánica · examen en ${daysToExam} día${daysToExam === 1 ? '' : 's'}.`
-      : 'Tu espacio de estudio para Botánica.';
+      ? `Examen en ${daysToExam} día${daysToExam === 1 ? '' : 's'}.`
+      : undefined;
 
   return (
-    <Page title="Inicio" lead={lead}>
-      {/* 1. ¿Qué debería estudiar ahora? — una sola recomendación destacada, del sistema adaptativo */}
+    <Page title="Inicio" heading="Mi estudio" lead={lead}>
+      {/* 1. Sugerencia para hoy — una sola recomendación destacada, del sistema adaptativo */}
       <section aria-labelledby="h-next">
         {main ? (
           <div class="hero">
             <div>
               <h2 id="h-next" class="hero-kicker">
-                ¿Qué debería estudiar ahora?
+                Sugerencia para hoy
               </h2>
               <p class="hero-title">{recSubject(main)}</p>
               <p class="hero-reason">{main.reason}</p>
@@ -72,8 +74,8 @@ export default function Dashboard() {
                 <span class="sr-only">Duración estimada: </span>≈ {main.minutes} min
               </span>
               <a class="btn btn-primary btn-lg" href={main.href}>
-                <Icon name="play" size={18} />
                 {recVerb(main)}
+                <Icon name="arrowRight" size={18} />
               </a>
             </div>
           </div>
@@ -81,7 +83,7 @@ export default function Dashboard() {
           <div class="hero">
             <div>
               <h2 id="h-next" class="hero-kicker">
-                ¿Qué debería estudiar ahora?
+                Sugerencia para hoy
               </h2>
               <p class="hero-title">Estás al día</p>
               <p class="hero-reason">No hay tareas pendientes según tu progreso. Un simulacro confirmaría lo consolidado.</p>
@@ -118,84 +120,97 @@ export default function Dashboard() {
         )}
       </section>
 
+      <nav aria-label="Accesos rápidos" class="paths focus-hide">
+        {paths.map(({ title, icon, links }) => (
+          <section key={title}>
+            <h2><Icon name={icon} size={22} />{title}</h2>
+            <ul>
+              {links.map(([label, route]) => (
+                <li key={route}><a href={`#/${route}`}>{label}<Icon name="chevronRight" size={16} /></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+
       {/* 2. ¿Cómo estoy progresando? */}
       <section class="home-progress focus-hide" aria-labelledby="h-units">
         <div class="section-head">
-          <h2 id="h-units">Progreso por unidad</h2>
+          <h2 id="h-units">{started ? 'Progreso por unidad' : 'Unidades'}</h2>
           <a class="link-arrow" href={started ? "#/progreso" : "#/biblioteca"}>
             {started ? 'Ver progreso detallado' : 'Ver temario completo'} <Icon name="arrowRight" size={16} />
           </a>
         </div>
         {!started && (
           <p class="section-sub">
-            Todavía no hay práctica registrada: el dominio se estima solo con lo que respondés, no con lo que leés. Por eso las unidades figuran «sin evidencia» y no con 0 %.
+            Cuando respondas preguntas, acá vas a ver tu progreso por unidad. El dominio se estima solo con la práctica.
           </p>
         )}
-        <table class="table unit-table">
-          <caption class="sr-only">Dominio estimado y conceptos practicados y dominados por unidad</caption>
-          <colgroup>
-            <col class="col-unit" />
-            <col class="col-meter" />
-            <col />
-            <col class="hide-sm" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col">Unidad</th>
-              <th scope="col">Dominio</th>
-              <th scope="col" class="ctr">
-                Practicados
-              </th>
-              <th scope="col" class="ctr hide-sm">
-                Dominados
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {reg.units.map((u) => {
-              const p = unitProgress(reg, u.id, m);
-              return (
-                <tr key={u.id}>
-                  <th scope="row">
-                    <a href={`#/unidad/${u.id}`}>
-                      <UnitTag unit={u.id} />
-                    </a>
+        {!started && (
+          <ul class="unit-index">
+            {reg.units.map((u) => (
+              <li key={u.id}><a href={`#/unidad/${u.id}`}><UnitTag unit={u.id} /><span>{unitProgress(reg, u.id, m).total} conceptos</span></a></li>
+            ))}
+          </ul>
+        )}
+        {started && (
+          <div class="table-wrap">
+            <table class="table unit-table">
+              <caption class="sr-only">Dominio estimado y conceptos practicados y dominados por unidad</caption>
+              <colgroup>
+                <col class="col-unit" />
+                <col class="col-meter" />
+                <col />
+                <col class="hide-sm" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Unidad</th>
+                  <th scope="col">Dominio</th>
+                  <th scope="col" class="ctr">
+                    Practicados
                   </th>
-                  <td>
-                    {p.practiced > 0 ? (
-                      <span class="meter-row">
-                        <Meter value={p.score} label={`Dominio estimado de ${u.title}`} /> <span class="num">{pct(p.score)}</span>
-                      </span>
-                    ) : (
-                      <span class="no-evidence">Sin evidencia aún</span>
-                    )}
-                  </td>
-                  <td class="ctr num-c">
-                    {p.practiced}/{p.total}
-                  </td>
-                  <td class="ctr hide-sm">{p.counts.dominado}</td>
+                  <th scope="col" class="ctr hide-sm">
+                    Dominados
+                  </th>
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              </thead>
+              <tbody>
+                {reg.units.map((u) => {
+                  const p = unitProgress(reg, u.id, m);
+                  return (
+                    <tr key={u.id}>
+                      <th scope="row">
+                        <a href={`#/unidad/${u.id}`}>
+                          <UnitTag unit={u.id} />
+                        </a>
+                      </th>
+                      <td>
+                        {p.practiced > 0 ? (
+                          <span class="meter-row">
+                            <Meter value={p.score} label={`Dominio estimado de ${u.title}`} /> <span class="num">{pct(p.score)}</span>
+                          </span>
+                        ) : (
+                          <span class="no-evidence">Sin evidencia aún</span>
+                        )}
+                      </td>
+                      <td class="ctr num-c">
+                        {p.practiced}/{p.total}
+                      </td>
+                      <td class="ctr hide-sm">{p.counts.dominado}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
         {started && (
           <p class="muted small">
-            {practicedTotal} de {reg.concepts.length} conceptos con práctica · {answers.length} respuestas registradas.
+            {practicedTotal} de {reg.concepts.length} conceptos con práctica · {answers.length} {answers.length === 1 ? 'respuesta registrada' : 'respuestas registradas'}.
           </p>
         )}
       </section>
-
-      {/* 3. Accesos rápidos */}
-      <nav aria-label="Accesos rápidos" class="focus-hide">
-        <ul class="quick">
-          {QUICK.map((q) => (
-            <li key={q.href}>
-              <a href={q.href}>{q.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </Page>
   );
 }

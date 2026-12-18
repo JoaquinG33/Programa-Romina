@@ -148,24 +148,39 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-      if (e.key === '/' && !typing) {
+      if (e.key === '/' && !typing && !navOpen) {
         e.preventDefault();
         document.getElementById('global-search')?.focus();
       }
-      if (e.key === 'f' && e.altKey) {
+      if (e.key === 'f' && e.altKey && !navOpen) {
         e.preventDefault();
         setFocus((f) => !f);
       }
       if (e.key === 'Escape') setNavOpen(false);
     };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, []);
+    const screen = matchMedia('(max-width: 860px)');
+    const close = () => setNavOpen(false);
+    screen.addEventListener?.('change', close);
+    return () => {
+      removeEventListener('keydown', onKey);
+      screen.removeEventListener?.('change', close);
+    };
+  }, [navOpen]);
 
   const showSub = section && section.children.length > 1;
 
   return (
     <div class={`shell${focus ? ' is-focus' : ''}${navOpen ? ' nav-open' : ''}${rail ? ' is-rail' : ''}`}>
+      {!navOpen && (
+        <a class="skip-link" href="#main" onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main')?.focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        }}>
+          Saltar al contenido
+        </a>
+      )}
       <aside id="nav" class="sidebar" ref={navRef} aria-label="Navegación principal">
         <div class="sidebar-head">
           <Brand />
@@ -173,13 +188,13 @@ export function App() {
             <Icon name="close" />
           </button>
         </div>
-        <nav aria-label="Secciones">
+        <nav aria-label="Secciones" onClick={(e) => { if ((e.target as Element).closest('a')) setNavOpen(false); }}>
           <ul class="nav-list">
             {NAV.map((s) => {
               const cur = section?.id === s.id;
               return (
                 <li key={s.id} class={`nav-item${s.footer ? ' is-footer' : ''}${cur ? ' is-current' : ''}`}>
-                  <a href={s.href} class="nav-link" aria-current={cur ? (s.children.length <= 1 ? 'page' : 'true') : undefined} title={rail ? s.label : undefined}>
+                  <a href={s.href} class="nav-link" aria-current={cur ? (s.children.length <= 1 ? 'page' : 'true') : undefined} title={s.label}>
                     <Icon name={s.icon} />
                     <span class="nav-label">{s.label}</span>
                   </a>
@@ -211,7 +226,7 @@ export function App() {
       </aside>
       <div class="backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />
 
-      <div class="workspace">
+      <div class="workspace" inert={navOpen}>
         <header class="topbar">
           <button type="button" class="icon-btn nav-toggle" aria-expanded={navOpen} aria-controls="nav" aria-label="Abrir el menú" onClick={() => setNavOpen(!navOpen)}>
             <Icon name="menu" />
@@ -231,12 +246,12 @@ export function App() {
               Buscar en todo el contenido
             </label>
             <Icon name="search" class="search-icon" />
-            <input id="global-search" type="search" placeholder="Buscar conceptos, términos o preguntas…" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
+            <input id="global-search" type="search" placeholder="Buscar en Botánica…" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
             <kbd class="search-kbd" aria-hidden="true">
               /
             </kbd>
           </form>
-          <button type="button" class="focus-switch" role="switch" aria-checked={focus} onClick={() => setFocus(!focus)} title="Modo foco (Alt+F): oculta la navegación y lo secundario">
+          <button type="button" class="focus-switch" aria-label="Modo foco" role="switch" aria-checked={focus} onClick={() => setFocus(!focus)} title="Modo foco (Alt+F): oculta la navegación y lo secundario">
             <Icon name="focus" />
             <span class="focus-label">Modo foco</span>
             <span class="switch" aria-hidden="true">

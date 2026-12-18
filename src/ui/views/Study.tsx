@@ -93,6 +93,32 @@ function Chapter({ ch }: { ch: StudyChapter }) {
   const n = chapterNumber(ch);
   const { prev, next } = neighbors(ch);
   const sec = r.query.get('s');
+  const [currentSection, setCurrentSection] = useState<string>();
+
+  // Seguir la lectura sin modificar la URL ni sumar entradas al historial.
+  useEffect(() => {
+    const headings = ch.sections.map(s => document.getElementById(s.id));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const limit = Math.max(100, window.innerHeight * 0.28);
+      let current: string | undefined;
+      for (const heading of headings) {
+        if (!heading || heading.getBoundingClientRect().top > limit) break;
+        current = heading.id;
+      }
+      setCurrentSection(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [ch.id]);
 
   // Leer un capítulo cuenta como consulta en profundidad de sus conceptos (el mismo evento que el Temario).
   useEffect(() => {
@@ -125,7 +151,9 @@ function Chapter({ ch }: { ch: StudyChapter }) {
     >
       <div class={`study${data.prefs.showProvenance ? '' : ' no-cites'}`}>
         <aside class="study-aside" aria-label="Contenido del material">
-          <details class="study-nav" open={wide}>
+          <details class="study-nav" open={wide} onClick={(e) => {
+            if (!wide && (e.target as Element).closest('a')) e.currentTarget.open = false;
+          }}>
             <summary>Contenido</summary>
             <nav aria-label="Unidades y capítulos">
               <ul class="study-nav-units">
@@ -144,7 +172,7 @@ function Chapter({ ch }: { ch: StudyChapter }) {
                                 <ul class="study-nav-sections">
                                   {ch.sections.map((s) => (
                                     <li key={s.id}>
-                                      <a href={`#/estudio/${ch.unit}/${ch.id}?s=${s.id}`}>{s.title}</a>
+                                      <a aria-current={currentSection === s.id ? 'location' : undefined} href={`#/estudio/${ch.unit}/${ch.id}?s=${s.id}`}>{s.title}</a>
                                     </li>
                                   ))}
                                 </ul>

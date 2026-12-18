@@ -36,10 +36,13 @@ h5,
   color: var(--ink);
   text-wrap: balance;
 }
+h1, h2, .brand {
+  font-family: var(--font-serif);
+}
 h1 {
   font-size: var(--fs-2xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.02em;
+  font-weight: 575;
+  letter-spacing: -0.03em;
 }
 h2 {
   font-size: var(--fs-xl);
@@ -266,7 +269,7 @@ h1:focus-visible {
   color: var(--ink);
   text-decoration: none;
   font-weight: var(--fw-bold);
-  font-size: calc(1.375rem * var(--font-scale));
+  font-size: calc(1.625rem * var(--font-scale));
   letter-spacing: -0.02em;
   border-radius: var(--radius-sm);
 }
@@ -309,8 +312,8 @@ h1:focus-visible {
   text-decoration: none;
 }
 .nav-link[aria-current] {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--accent-soft-2);
+  color: var(--accent-text);
   font-weight: var(--fw-semibold);
 }
 .nav-link[aria-current] .icon {
@@ -396,39 +399,40 @@ h1:focus-visible {
   display: none;
 }
 
-/* Barra contraída: solo iconos */
-.shell.is-rail .sidebar {
-  padding-left: var(--sp-2);
-  padding-right: var(--sp-2);
-  align-items: center;
-}
-.shell.is-rail .sidebar-head {
-  padding: 0;
-  justify-content: center;
-}
-.shell.is-rail .brand-name,
-.shell.is-rail .nav-sub {
-  display: none;
-}
-/* La etiqueta se oculta solo visualmente: el enlace conserva su nombre accesible */
-.shell.is-rail .nav-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.shell.is-rail .nav-link {
-  justify-content: center;
-  padding: 0;
-  width: 2.75rem;
-}
-.shell.is-rail .sidebar-foot {
-  flex-direction: column;
-}
-.shell.is-rail .nav-status {
-  margin: 0;
+@media (min-width: 861px) {
+  .shell.is-rail .sidebar {
+    padding-left: var(--sp-2);
+    padding-right: var(--sp-2);
+    align-items: center;
+  }
+  .shell.is-rail .sidebar-head {
+    padding: 0;
+    justify-content: center;
+  }
+  .shell.is-rail .brand-name,
+  .shell.is-rail .nav-sub {
+    display: none;
+  }
+  /* La etiqueta se oculta solo visualmente: el enlace conserva su nombre accesible */
+  .shell.is-rail .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .shell.is-rail .nav-link {
+    justify-content: center;
+    padding: 0;
+    width: 2.75rem;
+  }
+  .shell.is-rail .sidebar-foot {
+    flex-direction: column;
+  }
+  .shell.is-rail .nav-status {
+    margin: 0;
+  }
 }
 
 /* ---------- Área de trabajo ---------- */
@@ -438,6 +442,7 @@ h1:focus-visible {
   flex-direction: column;
 }
 .topbar {
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
@@ -452,6 +457,7 @@ h1:focus-visible {
   display: none;
 }
 .search-form {
+  min-width: 0;
   position: relative;
   flex: 1 1 auto;
   max-width: 38rem;
@@ -593,19 +599,21 @@ h1:focus-visible {
   display: flex;
 }
 
+:where(button, a, input, select, summary, textarea):focus-visible { scroll-margin-top: 5rem; }
 .main {
   flex: 1 1 auto;
   padding: var(--sp-5) var(--sp-7) var(--sp-8);
   min-width: 0;
 }
 .page {
+  margin-inline: auto;
   max-width: var(--content-w);
 }
 .page.page-narrow {
   max-width: var(--content-narrow);
 }
 .page.page-wide {
-  max-width: none;
+  max-width: 86rem;
 }
 .page-head {
   display: flex;
@@ -616,10 +624,14 @@ h1:focus-visible {
   margin-bottom: var(--sp-6);
 }
 .page-head h1 {
-  margin-bottom: var(--sp-2);
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
 }
 .page-head .lead {
-  margin-top: 0;
+  margin-top: var(--sp-2);
+  max-width: 68ch;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 .crumbs {
   display: flex;
@@ -650,6 +662,7 @@ h1:focus-visible {
 html[data-immersive] .shell {
   grid-template-columns: minmax(0, 1fr);
 }
+.shell.is-focus .nav-toggle,
 .shell.is-focus .sidebar,
 .shell.is-focus .subnav,
 .shell.is-focus .search-form,
@@ -835,8 +848,16 @@ html[data-immersive] .topbar-brand {
   .switch {
     margin-left: 0;
   }
-  .focus-switch .icon {
+  .focus-switch .switch {
     display: none;
+  }
+  .focus-switch[aria-checked='true'] {
+    background: var(--accent-soft-2);
+    color: var(--accent-text);
+  }
+  .search-form input[type='search'] {
+    padding-right: var(--sp-2);
+    font-size: var(--fs-sm);
   }
   h1 {
     font-size: calc(1.625rem * var(--font-scale));

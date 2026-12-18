@@ -129,7 +129,7 @@ export function UnitChips({ value, onChange, legend = "Unidades" }: { value: str
       <legend>
         {legend} <span class="muted small">{value.length ? `· ${value.length} elegida${value.length === 1 ? "" : "s"}` : "· todas"}</span>
       </legend>
-      <div class="chips">
+      <div class="chips unit-choices">
         {reg.units.map((u) => (
           <label key={u.id} class="chip-check">
             <input type="checkbox" checked={value.includes(u.id)} onChange={() => onChange(value.includes(u.id) ? value.filter((x) => x !== u.id) : [...value, u.id])} />

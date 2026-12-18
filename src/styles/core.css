@@ -174,6 +174,7 @@ input[type='radio'] {
 }
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-5);
   max-width: var(--content-narrow);
 }
@@ -188,6 +189,7 @@ input[type='radio'] {
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-2);
   font-size: var(--fs-sm);
 }
@@ -261,6 +263,7 @@ input[type='radio'] {
   margin-bottom: var(--sp-5);
 }
 .toolbar-end {
+  flex-wrap: wrap;
   margin-left: auto;
   display: flex;
   align-items: center;
@@ -296,6 +299,28 @@ input[type='radio'] {
 .chip:hover,
 .chip-check:hover {
   border-color: var(--line-strong);
+}
+.unit-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--sp-1) var(--sp-4);
+}
+.unit-choices .unit-tag { color: var(--ink-2); }
+.unit-choices .chip-check {
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  min-height: var(--ctl-h);
+  padding: 0 var(--sp-2);
+}
+.unit-choices .chip-check:hover { background: var(--surface-2); }
+.unit-choices .chip-check:has(input:checked)::before { content: none; }
+.unit-choices .chip-check input {
+  position: static;
+  width: 1rem;
+  height: 1rem;
+  opacity: 1;
+  flex: none;
 }
 .chip-check input {
   position: absolute;
@@ -491,18 +516,17 @@ details > summary .count {
 }
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--sp-5) var(--sp-6);
 }
 .empty {
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-  padding: var(--sp-6) var(--sp-5);
-  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: var(--sp-5) 0;
   color: var(--ink-2);
   max-width: 40rem;
 }
 .empty-title {
+  font-family: var(--font-serif);
   font-weight: var(--fw-semibold);
   font-size: var(--fs-lg);
   color: var(--ink);

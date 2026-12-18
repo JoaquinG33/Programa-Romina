@@ -2,6 +2,7 @@ import { render } from 'preact';
 import { App, boot } from './ui/App';
 import { app, applyPrefs } from './ui/state';
 import '@fontsource-variable/onest/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/core.css';

@@ -57,7 +57,7 @@ function Docs() {
       <p class="small">
         Las referencias citan la <strong>página del PDF</strong> (1 = primera) y, cuando se conoce el desfase, la página impresa del libro. El texto de las páginas solo se puede consultar si esta instalación incluye la extracción local (no se distribuye por derechos de autor).
       </p>
-      <table class="table">
+      <table class="table sources-table">
         <thead>
           <tr>
             <th scope="col">Documento</th>
@@ -72,9 +72,9 @@ function Docs() {
               <th scope="row">
                 <a href={`#/fuentes?doc=${s.id}&p=1`}>{s.title}</a>
               </th>
-              <td class="small">{s.file}</td>
-              <td class="num">{s.printedOffset === null ? '—' : s.printedOffset >= 0 ? `+${s.printedOffset}` : s.printedOffset}</td>
-              <td class="small">{s.ocr ? 'OCR (verificar citas)' : s.scanned ? 'Escaneado' : 'Texto digital'}</td>
+              <td class="small"><span class="source-label" aria-hidden="true">Archivo</span>{s.file}</td>
+              <td class="num"><span class="source-label" aria-hidden="true">Página impresa = PDF +</span>{s.printedOffset === null ? '—' : s.printedOffset >= 0 ? `+${s.printedOffset}` : s.printedOffset}</td>
+              <td class="small"><span class="source-label" aria-hidden="true">Texto</span>{s.ocr ? 'OCR (verificar citas)' : s.scanned ? 'Escaneado' : 'Texto digital'}</td>
             </tr>
           ))}
         </tbody>
