@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa Romina · Comparativa de diseño</title>
+<style>
+  body{color:#192e29;background:#f0f4ef;font:1rem/1.5 system-ui;margin:clamp(1rem,3vw,3rem)}
+  h1{font:600 clamp(1.65rem,3vw,2.5rem) Georgia,serif;margin:0}
+  form,main{display:flex;gap:1.25rem;flex-wrap:wrap}
+  label{display:grid;gap:.3rem;max-width:100%;font-size:.9rem}
+  select{font:inherit;padding:.6rem;background:white;color:inherit;border:1px solid #6a7973;border-radius:.4rem;max-width:100%}
+  main{margin-top:1.6rem;justify-content:center}
+  figure{flex:1 1 min(30rem,100%);margin:0;min-width:0}
+  figcaption{font-weight:600;margin-bottom:.55rem}
+  img{display:block;width:100%;height:auto}
+  main.mobile figure{max-width:390px;flex-basis:min(17rem,100%)}
+  p{max-width:82ch}
+</style>
+<h1>Programa Romina · Botánica</h1>
+<p>Compará las dos iteraciones con la interfaz original. Abrí cualquier captura para verla a tamaño completo.</p>
+<form>
+<label>Sección<select id="view"></select></label>
+<label>Pantalla<select id="size"><option value="1440">Escritorio · 1440 × 900</option><option value="390">Móvil · 390 × 900</option></select></label>
+<label>Comparar con<select id="version"><option value="antes">Original</option><option value="primera">Primera iteración</option></select></label>
+</form>
+<main>
+  <figure><figcaption></figcaption><a><img alt=""></a></figure>
+  <figure><figcaption></figcaption><a><img alt=""></a></figure>
+</main>
+<p>Capturas de Chrome con perfiles de prueba. Las preguntas, las muestras de laboratorio y las recomendaciones pueden variar entre sesiones.</p>
+<script>
+const screens = {
+  inicio:'Inicio',estudio:'Material de estudio','estudio-0':'Lectura de un capítulo',
+  biblioteca:'Unidades','unidad-0':'Detalle de unidad',concepto:'Concepto',mapa:'Mapa de conocimiento',glosario:'Glosario',
+  practica:'Cuestionarios','practica-sesion':'Pregunta',tarjetas:'Tarjetas','tarjetas-sesion':'Estudiar una tarjeta',
+  repaso:'Repaso rápido',examen:'Simulador de examen','examen-sesion':'Examen en curso',errores:'Cuaderno de errores',
+  feynman:'Método Feynman',tutor:'Tutor socrático',visuales:'Biblioteca visual','visual-0':'Cladograma',
+  animaciones:'Animaciones','animacion-0':'Ciclo de vida',audio:'Audio',laboratorios:'Laboratorios',
+  'lab-0':'Constructor de ciclos','lab-1':'Clave dicotómica','lab-2':'Homosporia y heterosporia','lab-3':'Fórmula floral',
+  'lab-4':'Clasificador de frutos','lab-5':'Microscopio de microalgas',plan:'Plan de estudio',progreso:'Progreso',
+  ajustes:'Preferencias','ajustes-ia':'Funciones con IA','ajustes-datos':'Datos y respaldo',fuentes:'Fuentes y rigor',buscar:'Búsqueda'
+}
+const [view,size,version] = document.querySelectorAll('select')
+for(const [key,label] of Object.entries(screens)) view.add(new Option(label,key))
+function render(){
+  document.querySelector('main').classList.toggle('mobile', size.value==='390')
+  document.querySelectorAll('figure').forEach((figure,i)=>{
+    const caption = i ? 'Versión final' : version.selectedOptions[0].text
+    const url = (i ? 'despues' : version.value)+'/'+size.value+'-'+view.value+'.webp'
+    figure.querySelector('figcaption').textContent=caption
+    figure.querySelector('a').href=url
+    const img=figure.querySelector('img')
+    img.alt=screens[view.value]+' · '+caption
+    img.src=url
+  })
+}
+document.querySelector('form').addEventListener('change',render)
+render()
+</script>
+</html>
