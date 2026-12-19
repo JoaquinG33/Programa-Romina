@@ -4,6 +4,7 @@ import { useApp, app } from './state';
 import { useRoute, go } from './router';
 import { Notice } from './components/common';
 import { Icon } from './components/Icon';
+import { Illustration } from './components/Illustration';
 import { NAV, activeLeaf } from './nav';
 
 const Dashboard = lazy(() => import('./views/Dashboard'));
@@ -107,7 +108,7 @@ const readRail = () => {
 function Brand({ compact }: { compact?: boolean }) {
   return (
     <a class="brand" href="#/" aria-label="Botánica: ir al inicio">
-      <Icon name="leaf" size={26} class="brand-mark" />
+      <Icon name="sprout" size={26} class="brand-mark" />
       {!compact && <span class="brand-name">Botánica</span>}
     </a>
   );
@@ -214,6 +215,7 @@ export function App() {
             })}
           </ul>
         </nav>
+        <Illustration name="sprig" class="sidebar-art" />
         <div class="sidebar-foot">
           <p class="nav-status" title={data.persistent ? 'El progreso se guarda en este navegador' : undefined}>
             <span class={`dot${data.persistent ? ' is-ok' : ''}`} aria-hidden="true" />

@@ -48,7 +48,7 @@ export default function Feynman() {
   };
 
   return (
-    <Page title="Método Feynman" narrow lead="Explicá un concepto con tus palabras, como si se lo enseñaras a alguien. Lo que no podés explicar es lo que todavía no entendés.">
+    <Page title="Método Feynman" art="bubble" narrow lead="Explicá un concepto con tus palabras, como si se lo enseñaras a alguien. Lo que no podés explicar es lo que todavía no entendés.">
       <div class="toolbar">
         <label class="field-inline">
           <span>Concepto</span>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { reg, prefersReducedMotion } from '../state';
 import { Page, UnitTag, Notice, useSpeech } from '../components/common';
+import { Illustration, UNIT_ART } from '../components/Illustration';
 import { Icon } from '../components/Icon';
 import { ProvBadge, Refs } from '../components/Prov';
 import { CycleDiagram } from '../visuals/CycleDiagram';
@@ -215,13 +216,14 @@ export default function Animations({ id }: { id?: string }) {
     );
   }
   return (
-    <Page title="Animaciones" lead="Ciclos de vida por etapas, con reproducción, paso a paso, subtítulos, narración y transcripción completa." wide>
+    <Page title="Animaciones" art="cycle" lead="Ciclos de vida por etapas, con reproducción, paso a paso, subtítulos, narración y transcripción completa." wide>
       {reg.units.map((u) => {
         const cs = reg.pack.cycles.filter((c) => c.unit === u.id);
         if (!cs.length) return null;
         return (
-          <section class="unit-group" key={u.id} aria-labelledby={`ag-${u.id}`}>
+          <section class={`unit-group tone-${u.id}`} key={u.id} aria-labelledby={`ag-${u.id}`}>
             <h2 id={`ag-${u.id}`}>
+              <span class="unit-group-art" aria-hidden="true"><Illustration name={UNIT_ART[u.id] ?? 'sprig'} /></span>
               <UnitTag unit={u.id} lg />
             </h2>
             <ul class="gallery">

@@ -63,7 +63,7 @@ export default function Planner() {
   );
 
   return (
-    <Page title="Plan de estudio" lead={lead}>
+    <Page title="Plan de estudio" art="calendar" lead={lead}>
       {plan.warnings.length === 1 && <Notice kind="warn">{plan.warnings[0]}</Notice>}
       {plan.warnings.length > 1 && (
         <Notice kind="warn">

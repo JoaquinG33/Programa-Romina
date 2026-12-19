@@ -97,7 +97,7 @@ export default function Practice() {
 
   const advanced = types.length + (difficulty !== "mixta" ? 1 : 0) + (onlyErrors ? 1 : 0);
   return (
-    <Page title="Cuestionarios" lead="Preguntas con corrección inmediata y explicación. La selección prioriza tus conceptos más débiles y lo que no viste hace tiempo.">
+    <Page title="Cuestionarios" art="pots" lead="Preguntas con corrección inmediata y explicación. La selección prioriza tus conceptos más débiles y lo que no viste hace tiempo.">
       {concept && (
         <Notice>
           {conceptList.length > 1 ? "Conceptos" : "Concepto"}: <strong>{conceptList.map((c) => reg.conceptById.get(c)?.title).join(", ")}</strong>

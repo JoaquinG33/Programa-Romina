@@ -15,39 +15,51 @@
 | `src/styles/components.css` | Estilos propios de cada módulo |
 | `src/styles/viz.css` | Figuras, ciclos y laboratorios |
 | `src/ui/components/Icon.tsx` | Íconos de línea propios (trazo 1,75), siempre `aria-hidden` |
+| `src/ui/components/Illustration.tsx` | Ilustraciones botánicas de línea (ver «Ilustraciones») |
 | `src/ui/nav.ts` | Arquitectura de navegación (`NAV`, `activeLeaf`) |
 
 ## Color
 | Token | Claro | Uso |
 |---|---|---|
-| `--bg` | `#fbfaf6` | Fondo crema cálido |
-| `--surface`, `--surface-2`, `--surface-3` | `#fffefb`, `#f3f1ea`, `#eceae2` | Tarjetas, campos y bloques secundarios |
-| `--sidebar`, `--hero` | `#f8f6f0`, `#eef1ea` | Barra lateral y tarjeta de recomendación |
-| `--ink`, `--ink-2`, `--muted` | `#1b1f1c`, `#3b413d`, `#62675f` | Texto (`--muted` ≥ 5:1 sobre todas las superficies) |
+| `--bg` | `#fbf6ef` | Fondo de papel cálido |
+| `--surface`, `--surface-2`, `--surface-3` | `#fffcf7`, `#f4ede2`, `#ebe2d4` | Tarjetas, campos y bloques secundarios |
+| `--sidebar`, `--hero` | `#f5eee3`, `#e4ead8` | Barra lateral y tarjeta de recomendación |
+| `--ink`, `--ink-2`, `--muted` | `#1f3a2b`, `#34483b`, `#5b675c` | Texto verde muy oscuro (`--muted` ≥ 4,5:1 sobre todas las superficies y tintes) |
+| `--tint-sage`, `--tint-peach`, `--tint-yellow`, `--tint-lavender` | `#e4ead8`, `#fbe6da`, `#fcf0d2`, `#eee8f4` | Fondos de tarjetas teñidas (accesos de Inicio, unidades) |
+| `--blob-*` | un tono más intenso de cada tinte | Manchas detrás de las ilustraciones |
 | `--ink-read` | igual a `--ink`; `#d5dbd5` en oscuro | Texto de lectura larga (`.reading`, `.study-body`). En oscuro baja un punto (12:1) para reducir el deslumbramiento; las negritas siguen en `--ink` |
-| `--line`, `--line-strong` | `#e6e3da`, `#878b83` | Divisores; bordes de controles (≥ 3:1) |
-| `--accent`, `--accent-hover`, `--accent-soft`, `--accent-text` | `#1f5b3c`, `#174a30`, `#e9efe8`, … | Único acento: acción principal, enlaces, elemento activo |
+| `--line`, `--line-strong` | `#e8dece`, `#878271` | Divisores; bordes de controles (≥ 3:1) |
+| `--accent`, `--accent-hover`, `--accent-soft`, `--accent-text` | `#24452f`, `#183222`, `#e4ead8`, … | Único acento: acción principal, enlaces, elemento activo |
 | `--focus` | `#1a56c4` | Anillo de foco, distinto del acento para no confundirse con un estado |
 | `--ok`, `--bad`, `--warn`, `--info` (+ `-soft`) | | Estados, siempre acompañados de texto o símbolo (✓ ✗) |
 
 - **Tema oscuro** con los mismos nombres de token; «sistema» sigue `prefers-color-scheme` en vivo.
 - **Ploidía** (figuras, ciclos y laboratorios): n `--p-n`, 2n `--p-2n`, 3n `--p-3n`, n+n `--p-nn`.
 - **Procedencia** y **unidades** (`--u-*`): colores apagados, siempre con texto.
+- **Tono por unidad:** las clases `.tone-<unidad>` (y `.tone-sage|peach|yellow|lavender`) definen `--tone` y `--tone-blob`. A lavanda, B durazno, C salvia, D1 amarillo, D2 salvia, E durazno, F lavanda.
 
 ## Tipografía
-- **Onest Variable** para interfaz y lectura (`--font-ui`, `--font-read`), empaquetada con la app y precacheada para uso sin conexión.
+- **Fraunces Variable** (eje óptico) para títulos y marca (`--font-serif`); **Figtree Variable** para interfaz y lectura (`--font-ui`, `--font-read`). Ambas empaquetadas con la app desde Fontsource (alojadas por la propia app, sin pedidos externos).
 - **Escala** (toda multiplicada por `--font-scale`, de 87,5 % a 150 % en Ajustes): `--fs-xs` 12 · `--fs-sm` 14 · `--fs-md` 16 · `--fs-read` 18 · `--fs-lg` 19 · `--fs-xl` 26 · `--fs-2xl` 34 px.
 - **Pesos** 400, 500, 600 y 650. **Interlineado:** 1,2 en títulos, 1,5 en la interfaz y 1,68 en lectura, con una medida de unos 70 caracteres (`--measure`, 37 rem × tamaño de letra).
 
 ## Espacio, forma y tamaño
 - **Espaciado:** `--sp-1` a `--sp-8` (4, 8, 12, 16, 24, 32, 48 y 64 px).
-- **Radios:** 6 (`--radius-sm`), 10 (`--radius`), 14 (`--radius-lg`) y píldora.
+- **Radios:** 8 (`--radius-sm`), 12 (`--radius`), 20 (`--radius-lg`, tarjetas), 28 (`--radius-xl`, portada de Inicio) y píldora.
 - **Controles:** 40 px (`--ctl-h`), 32 px (`-sm`) y 48 px (`-lg`). Ningún objetivo táctil mide menos de 24 px (WCAG 2.5.8).
-- **Anchos:** contenido de trabajo 75 rem, actividades centradas 46 rem, lectura 37 rem (`--measure`; en ch daba casi 90 caracteres porque el «0» de Onest es ancho), barra lateral 14,5 rem y riel 4,25 rem.
+- **Anchos:** contenido de trabajo 75 rem, actividades centradas 46 rem, lectura 37 rem (`--measure`; en ch daba casi 90 caracteres porque el «0» de la tipografía anterior era ancho), barra lateral 14,5 rem y riel 4,25 rem.
 - **Elevación:** bordes de 1 px por defecto. `--elev-1` y `--elev-2` solo para el cajón móvil y elementos flotantes.
 
+## Ilustraciones
+- Dibujos de línea propios en `Illustration.tsx`: portada de Inicio (`hero`), accesos Estudiar/Consultar/Practicar (`book`, `magnifier`, `pots`), una por unidad (`UNIT_ART`), cabeceras de página vía la prop `art` de `Page` (`books` Material y Fuentes, `board` Biblioteca visual, `jar` Unidades, `map`, `notebook` Glosario, `pots` Cuestionarios, `cards` Tarjetas, `hourglass` Repaso, `clipboard` Examen, `errata` Errores, `bubble` Feynman, `bubbles` Tutor, `cycle` Animaciones, `headphones` Audio, `flask` Laboratorios, `calendar` Plan, `growth` Progreso, `magnifier` Búsqueda, `can` Preferencias), la ramita del título de Inicio (`twig`) y la de la barra lateral (`sprig`).
+- Un solo trazo: color `--illo-ink` y grosor `--illo-w` con `vector-effect: non-scaling-stroke`, así la línea mide lo mismo a cualquier tamaño. Sin rellenos salvo una o dos manchas (`.blob`); dentro de un bloque `.tone-*` la mancha toma el tono de la unidad.
+- Decorativas (`aria-hidden`) salvo que reciban `label`. La ramita lateral se oculta en el riel y en pantallas bajas.
+
 ## Movimiento
-- Duraciones de 160 ms y 240 ms con una sola curva (`--ease`).
+- Duraciones de 160 ms y 240 ms con una sola curva (`--ease`); `--ease-spring` solo para la perilla del interruptor y la respuesta correcta.
+- **Solo responde a lo que hace la persona** (sección «Movimiento de interacción» de `core.css`): la página entra con un leve ascenso al cambiar de vista; los botones se hunden al presionar; las tarjetas que llevan a otra vista se elevan 3 px al pasar el cursor; las plantas de su ilustración se mecen; las flechas de las filas avanzan; los desplegables bajan al abrir; los medidores se llenan desde la izquierda; la respuesta correcta late una vez y la incorrecta elegida se sacude; el reverso de una tarjeta de repaso gira al mostrarse.
+- Las animaciones usan `animation-fill-mode: backwards`: al terminar no queda ningún `transform` aplicado (no rompe elementos `position: fixed`).
+- **Material de estudio:** cada unidad es un desplegable (`<details>`); la cabecera teñida es el botón. Llegando con `#/estudio/<unidad>`, esa unidad arranca abierta.
 - Con `prefers-reduced-motion`, o con «Movimiento: reducido» en Ajustes, se anulan transiciones y animaciones. Los ciclos siguen disponibles paso a paso.
 
 ## Puntos de quiebre

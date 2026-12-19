@@ -4,6 +4,7 @@ import { app, reg, useApp } from '../state';
 import { useRoute } from '../router';
 import { Page, Notice } from '../components/common';
 import { Icon } from '../components/Icon';
+import { Illustration, UNIT_ART } from '../components/Illustration';
 import { inline } from '../components/Md';
 import { Refs } from '../components/Prov';
 import { VisualFigure } from '../visuals/registry';
@@ -39,31 +40,39 @@ function StudyIndex({ focus }: { focus?: string }) {
     if (focus) document.getElementById(`u-${focus}`)?.scrollIntoView();
   }, [focus]);
   return (
-    <Page title="Material de estudio" lead="Un manual para aprender cada tema desde el principio, con explicaciones completas, esquemas y referencias a las páginas de los libros. Para repasar está el Temario; para entrenar, Práctica.">
+    <Page title="Material de estudio" art="books" lead="Un manual para aprender cada tema desde el principio, con explicaciones completas, esquemas y referencias a las páginas de los libros. Para repasar está el Temario; para entrenar, Práctica.">
       <div class="study-index">
         {studyUnits.map((u) => (
-          <section key={u.unit} id={`u-${u.unit}`} class="study-unit" aria-labelledby={`h-${u.unit}`}>
-            <h2 id={`h-${u.unit}`} class="study-unit-title">
-              <span class="study-unit-code">Unidad {u.code}</span>
-              {u.title}
-            </h2>
-            {u.chapters.length ? (
-              <ol class="study-toc">
-                {u.chapters.map((c, i) => (
-                  <li key={c.id}>
-                    <a href={`#/estudio/${c.unit}/${c.id}`}>
-                      <span class="study-toc-n">{i + 1}</span>
-                      <span class="study-toc-main">
-                        <span class="study-toc-title">{c.title}</span>
-                        {c.subtitle && <span class="study-toc-sub">{c.subtitle}</span>}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p class="muted small">Esta unidad todavía no tiene capítulos.</p>
-            )}
+          <section key={u.unit} id={`u-${u.unit}`} class={`study-unit tone-${u.unit}`} aria-labelledby={`h-${u.unit}`}>
+            {/* Cada unidad es un desplegable: la cabecera abre y cierra su lista de capítulos.
+                Llegando desde un enlace a la unidad (#/estudio/<unidad>), esa unidad arranca abierta. */}
+            <details class="study-unit-drop" open={focus === u.unit}>
+              <summary class="study-unit-head">
+                <Illustration name={UNIT_ART[u.unit] ?? 'sprig'} class="study-unit-art" />
+                <h2 id={`h-${u.unit}`} class="study-unit-title">
+                  <span class="study-unit-code">Unidad {u.code}</span>
+                  {u.title}
+                </h2>
+                <Icon name="chevronDown" size={20} class="study-unit-chev" />
+              </summary>
+              {u.chapters.length ? (
+                <ol class="study-toc">
+                  {u.chapters.map((c, i) => (
+                    <li key={c.id}>
+                      <a href={`#/estudio/${c.unit}/${c.id}`}>
+                        <span class="study-toc-n">{i + 1}</span>
+                        <span class="study-toc-main">
+                          <span class="study-toc-title">{c.title}</span>
+                          {c.subtitle && <span class="study-toc-sub">{c.subtitle}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p class="muted small">Esta unidad todavía no tiene capítulos.</p>
+              )}
+            </details>
           </section>
         ))}
       </div>

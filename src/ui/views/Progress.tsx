@@ -30,7 +30,7 @@ export default function Progress() {
   const levelCounts = LEVELS.map((l) => [l, reg.concepts.filter((c) => m.get(c.id)?.level === l).length] as const);
 
   return (
-    <Page title="Progreso" lead="Resumen de tu actividad y del dominio estimado. El dominio se calcula solo con lo que respondés.">
+    <Page title="Progreso" art="growth" lead="Resumen de tu actividad y del dominio estimado. El dominio se calcula solo con lo que respondés.">
       {answers.length === 0 && data.exams.length === 0 ? (
         <Empty title="Todavía no hay evidencia de aprendizaje">
           <p>Las estadísticas aparecen cuando respondés preguntas, calificás tarjetas o terminás un simulacro. Leer una explicación cuenta como «consultado», no como dominio.</p>

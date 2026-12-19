@@ -6,9 +6,9 @@
 :root {
   /* Tipografía ------------------------------------------------------------ */
   --font-scale: 1;
-  --font-ui: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
-  --font-read: var(--font-serif);
+  --font-ui: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-read: var(--font-ui);
   --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
 
   /* Escala tipográfica (1.125–1.2), multiplicada por la preferencia de tamaño de letra */
@@ -38,9 +38,10 @@
   --sp-8: 4rem; /* 64 */
 
   /* Forma ----------------------------------------------------------------- */
-  --radius-sm: 6px;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
   --border-w: 1px;
 
@@ -67,7 +68,12 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* Elevación: solo para capas flotantes (menús, modales, cajón móvil) */
-  --elev-1: 0 1px 2px rgb(30 35 30 / 0.06);
+  --elev-1: 0 1px 2px rgb(31 58 43 / 0.06);
+  /* Tarjetas: apenas un borde de luz, sin sombra marcada */
+  --elev-card: 0 1px 0 rgb(31 58 43 / 0.03);
+
+  /* Ilustraciones: un solo trazo para todas (no escala con el tamaño del dibujo) */
+  --illo-w: 1.35px;
   --elev-2: 0 8px 28px rgb(30 35 30 / 0.12), 0 1px 3px rgb(30 35 30 / 0.08);
 
   /* Capas */
@@ -80,29 +86,39 @@
 [data-theme='light'] {
   color-scheme: light;
   /* Superficies */
-  --bg: #fcfcf9; /* fondo principal: crema muy suave */
-  --surface: #ffffff; /* tarjetas */
-  --surface-2: #f0f2ed; /* superficies secundarias, filas en hover */
-  --surface-3: #e5eae4;
-  --sidebar: #f0f4ef;
+  --bg: #fbf6ef; /* papel cálido */
+  --surface: #fffcf7; /* tarjetas */
+  --surface-2: #f4ede2; /* superficies secundarias, filas en hover */
+  --surface-3: #ebe2d4;
+  --sidebar: #f5eee3;
   /* Texto */
-  --ink: #192e29; /* negro suave */
-  --ink-2: #3b413d;
+  --ink: #1f3a2b; /* verde muy oscuro */
+  --ink-2: #34483b;
   --ink-read: var(--ink); /* texto de lectura larga */
-  --muted: #62675f; /* gris neutro cálido (5.6:1 sobre --bg) */
+  --muted: #5b675c; /* 5,4:1 sobre --bg */
   /* Líneas */
-  --line: #dee4de;
-  --line-strong: #878b83; /* bordes de controles: 3,3:1 sobre --bg, 3,1:1 sobre --surface-2 */
-  --track: #e8e6df; /* pista de barras de progreso */
+  --line: #e8dece;
+  --line-strong: #878271; /* bordes de controles: ≥ 3:1 sobre --bg y --surface-2 */
+  --track: #ece3d5; /* pista de barras de progreso */
   /* Acento botánico */
-  --accent: #15594c;
-  --accent-hover: #104338;
+  --accent: #24452f;
+  --accent-hover: #183222;
   --accent-ink: #ffffff;
-  --accent-soft: #dcebe2; /* seleccionado: verde desaturado y claro */
-  --accent-soft-2: #cddfd6;
-  --accent-text: #15594c;
-  --hero: #e2eee4;
+  --accent-soft: #e4ead8;
+  --accent-soft-2: #dae4cb; /* seleccionado */
+  --accent-text: #24452f;
+  --hero: #e4ead8;
   --focus: #1a56c4;
+  /* Tintes de tarjeta y, más intensos, las manchas detrás de las ilustraciones */
+  --tint-sage: #e4ead8;
+  --tint-peach: #fbe6da;
+  --tint-yellow: #fcf0d2;
+  --tint-lavender: #eee8f4;
+  --blob-sage: #cedcbe;
+  --blob-peach: #f6c9b4;
+  --blob-yellow: #f3dc9a;
+  --blob-lavender: #dacfec;
+  --illo-ink: #24452f;
   /* Estados */
   --ok: #26663f;
   --ok-soft: #e4f0e6;
@@ -169,7 +185,16 @@
   --accent-soft: #223129;
   --accent-soft-2: #2a3d32;
   --accent-text: #9bd1b0;
-  --hero: #1d2620;
+  --hero: #1f2a22;
+  --tint-sage: #1f2a22;
+  --tint-peach: #2b2320;
+  --tint-yellow: #2a271c;
+  --tint-lavender: #25222d;
+  --blob-sage: #2f3e31;
+  --blob-peach: #45332b;
+  --blob-yellow: #453b22;
+  --blob-lavender: #393248;
+  --illo-ink: #b7d2bc;
   --focus: #8fb5ff;
   --ok: #8fcf9f;
   --ok-soft: #1e3024;
@@ -211,3 +236,9 @@
   --u-gimnospermas: #7fc1ad;
   --u-angiospermas: #e09bbb;
 }
+
+/* Tono por unidad: tinte de la tarjeta (--tone) y color de su mancha (--tone-blob) */
+.tone-sage, .tone-algas, .tone-pteridofitas { --tone: var(--tint-sage); --tone-blob: var(--blob-sage); }
+.tone-peach, .tone-hongos, .tone-gimnospermas { --tone: var(--tint-peach); --tone-blob: var(--blob-peach); }
+.tone-yellow, .tone-briofitas { --tone: var(--tint-yellow); --tone-blob: var(--blob-yellow); }
+.tone-lavender, .tone-sistematica, .tone-angiospermas { --tone: var(--tint-lavender); --tone-blob: var(--blob-lavender); }

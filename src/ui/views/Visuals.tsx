@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { reg } from '../state';
 import { Page, UnitTag, Notice } from '../components/common';
+import { Illustration, UNIT_ART } from '../components/Illustration';
 import { VisualFigure, VisualGraphic, CYCLE_VISUALS } from '../visuals/registry';
 
 const KIND_LABEL: Record<string, string> = { diagrama: 'Diagrama', tabla: 'Tabla', esquema: 'Esquema', comparacion: 'Comparación', 'linea-temporal': 'Línea temporal', mapa: 'Mapa', ilustracion: 'Ilustración', infografia: 'Infografía' };
@@ -69,7 +70,7 @@ export default function Visuals({ id }: { id?: string }) {
   }
   const units = reg.units.filter((u) => !unit || u.id === unit);
   return (
-    <Page title="Biblioteca visual" lead="Diagramas, tablas y esquemas propios construidos a partir de las páginas citadas. Cada uno incluye una descripción textual completa." wide>
+    <Page title="Biblioteca visual" art="board" lead="Diagramas, tablas y esquemas propios construidos a partir de las páginas citadas. Cada uno incluye una descripción textual completa." wide>
       <div class="toolbar">
         <label class="field-inline">
           <span>Unidad</span>
@@ -92,9 +93,10 @@ export default function Visuals({ id }: { id?: string }) {
         const list = reg.pack.visuals.filter((v) => v.unit === u.id);
         if (!list.length) return null;
         return (
-          <section key={u.id} class="unit-group" aria-labelledby={`vg-${u.id}`}>
+          <section key={u.id} class={`unit-group tone-${u.id}`} aria-labelledby={`vg-${u.id}`}>
             <h2 id={`vg-${u.id}`}>
-              <UnitTag unit={u.id} lg /> <span class="muted small" style={{ fontWeight: 400 }}>{list.length}</span>
+              <span class="unit-group-art" aria-hidden="true"><Illustration name={UNIT_ART[u.id] ?? 'sprig'} /></span>
+              <UnitTag unit={u.id} lg /> <span class="count-pill">{list.length}</span>
             </h2>
             <ul class="gallery">
               {list.map((v) => (

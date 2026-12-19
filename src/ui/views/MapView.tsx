@@ -159,7 +159,7 @@ export default function MapView() {
   const matchCount = filtering ? reg.concepts.filter(matches).length : null;
 
   return (
-    <Page title="Mapa de conocimiento" lead="Conceptos agrupados por unidad, con sus prerrequisitos y tu estado. Elegí un concepto para ver de qué depende y qué habilita." wide>
+    <Page title="Mapa de conocimiento" art="map" lead="Conceptos agrupados por unidad, con sus prerrequisitos y tu estado. Elegí un concepto para ver de qué depende y qué habilita." wide>
       <div class="toolbar">
         <Tabs variant="seg" label="Modo de vista" value={mode} onChange={setMode} items={[{ id: 'grafo', label: 'Mapa' }, { id: 'lista', label: 'Lista' }]} />
         <label class="search-field">

@@ -163,7 +163,7 @@ export default function Exam() {
   const available = pool(reg, cfg).length;
   const advanced = (cfg.types.length !== ALL_TYPES.length - 1 || cfg.types.includes("open") ? 1 : 0) + (cfg.difficulty !== "mixta" ? 1 : 0);
   return (
-    <Page title="Simulador de examen" lead="Elegí el modo y el alcance. Al terminar vas a ver tu calificación, tus puntos débiles y qué hacer después.">
+    <Page title="Simulador de examen" art="clipboard" lead="Elegí el modo y el alcance. Al terminar vas a ver tu calificación, tus puntos débiles y qué hacer después.">
       <form
         class="form"
         style={{ maxWidth: "52rem" }}

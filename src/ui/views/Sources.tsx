@@ -29,7 +29,7 @@ export default function Sources() {
   const [tab, setTab] = useState<Tab>('fuentes');
   if (doc) return <Viewer doc={doc} page={page} />;
   return (
-    <Page title="Fuentes y rigor" crumbs={[{ href: '#/ajustes', label: 'Ajustes' }]} lead="De dónde sale cada contenido, qué no cubren las fuentes y dónde se contradicen.">
+    <Page title="Fuentes y rigor" art="books" crumbs={[{ href: '#/ajustes', label: 'Ajustes' }]} lead="De dónde sale cada contenido, qué no cubren las fuentes y dónde se contradicen.">
       <Tabs<Tab>
         label="Secciones"
         value={tab}

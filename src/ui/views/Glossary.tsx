@@ -27,7 +27,7 @@ export default function Glossary() {
   }, [target]);
 
   return (
-    <Page title="Glosario" lead={`${terms.length} términos con su definición, sinónimos, términos que no hay que confundir y página de origen.`}>
+    <Page title="Glosario" art="notebook" lead={`${terms.length} términos con su definición, sinónimos, términos que no hay que confundir y página de origen.`}>
       <div class="toolbar">
         <label class="search-field">
           <span class="sr-only">Buscar en el glosario</span>

@@ -1,6 +1,7 @@
 import { app, reg, useApp } from '../state';
 import { Page, Meter, pct, UnitTag } from '../components/common';
 import { Icon } from '../components/Icon';
+import { Illustration, UNIT_ART } from '../components/Illustration';
 import { recommend, type Recommendation } from '../../engine/recommend';
 import { unitProgress } from '../../engine/mastery';
 import { DAY } from '../../core/text';
@@ -29,13 +30,13 @@ function recSubject(r: Recommendation): string {
 }
 
 const paths = [
-  { title: 'Estudiar', icon: 'bookOpen', links: [
+  { title: 'Estudiar', icon: 'bookOpen', art: 'book', tone: 'peach', links: [
     ['Material de estudio', 'estudio'], ['Animaciones', 'animaciones'], ['Audio', 'audio'], ['Tarjetas', 'tarjetas'],
   ] },
-  { title: 'Consultar', icon: 'book', links: [
+  { title: 'Consultar', icon: 'search', art: 'magnifier', tone: 'yellow', links: [
     ['Explicaciones por unidad', 'biblioteca'], ['Glosario', 'glosario'], ['Mapa de conocimiento', 'mapa'], ['Biblioteca visual', 'visuales'],
   ] },
-  { title: 'Practicar', icon: 'target', links: [
+  { title: 'Practicar', icon: 'sprout', art: 'pots', tone: 'lavender', links: [
     ['Cuestionarios', 'practica'], ['Laboratorios', 'laboratorios'], ['Simulador de examen', 'examen'], ['Método Feynman', 'feynman'],
   ] },
 ];
@@ -57,11 +58,12 @@ export default function Dashboard() {
       : undefined;
 
   return (
-    <Page title="Inicio" heading="Mi estudio" lead={lead}>
+    <Page title="Inicio" heading={<>Biblioteca de Romi<Illustration name="twig" class="h1-twig" /></>} lead={lead}>
       {/* 1. Sugerencia para hoy — una sola recomendación destacada, del sistema adaptativo */}
       <section aria-labelledby="h-next">
         {main ? (
           <div class="hero">
+            <Illustration name="hero" class="hero-art" />
             <div>
               <h2 id="h-next" class="hero-kicker">
                 Sugerencia para hoy
@@ -81,6 +83,7 @@ export default function Dashboard() {
           </div>
         ) : (
           <div class="hero">
+            <Illustration name="hero" class="hero-art" />
             <div>
               <h2 id="h-next" class="hero-kicker">
                 Sugerencia para hoy
@@ -121,9 +124,12 @@ export default function Dashboard() {
       </section>
 
       <nav aria-label="Accesos rápidos" class="paths focus-hide">
-        {paths.map(({ title, icon, links }) => (
-          <section key={title}>
-            <h2><Icon name={icon} size={22} />{title}</h2>
+        {paths.map(({ title, icon, art, tone, links }) => (
+          <section key={title} class={`path-card tone-${tone}`}>
+            <div class="path-head">
+              <h2><Icon name={icon} size={22} />{title}</h2>
+              <Illustration name={art} class="path-art" />
+            </div>
             <ul>
               {links.map(([label, route]) => (
                 <li key={route}><a href={`#/${route}`}>{label}<Icon name="chevronRight" size={16} /></a></li>
@@ -136,7 +142,7 @@ export default function Dashboard() {
       {/* 2. ¿Cómo estoy progresando? */}
       <section class="home-progress focus-hide" aria-labelledby="h-units">
         <div class="section-head">
-          <h2 id="h-units">{started ? 'Progreso por unidad' : 'Unidades'}</h2>
+          <h2 id="h-units"><Icon name="layers" size={24} />{started ? 'Progreso por unidad' : 'Unidades'}</h2>
           <a class="link-arrow" href={started ? "#/progreso" : "#/biblioteca"}>
             {started ? 'Ver progreso detallado' : 'Ver temario completo'} <Icon name="arrowRight" size={16} />
           </a>
@@ -149,7 +155,13 @@ export default function Dashboard() {
         {!started && (
           <ul class="unit-index">
             {reg.units.map((u) => (
-              <li key={u.id}><a href={`#/unidad/${u.id}`}><UnitTag unit={u.id} /><span>{unitProgress(reg, u.id, m).total} conceptos</span></a></li>
+              <li key={u.id} class={`tone-${u.id}`}>
+                <a href={`#/unidad/${u.id}`}>
+                  <Illustration name={UNIT_ART[u.id] ?? 'sprig'} class="unit-tile-art" />
+                  <span class="unit-tile-name">{u.short}</span>
+                  <span class="unit-tile-meta"><span class="unit-code">{u.code}</span> {unitProgress(reg, u.id, m).total} conceptos</span>
+                </a>
+              </li>
             ))}
           </ul>
         )}

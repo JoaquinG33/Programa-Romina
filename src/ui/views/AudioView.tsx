@@ -67,7 +67,7 @@ export default function AudioView() {
 
   const t = cur !== null ? tracks[cur] : null;
   return (
-    <Page title="Audio" lead="Narraciones con la voz de tu sistema, a partir del mismo texto de las explicaciones. La transcripción es exactamente lo que se lee.">
+    <Page title="Audio" art="headphones" lead="Narraciones con la voz de tu sistema, a partir del mismo texto de las explicaciones. La transcripción es exactamente lo que se lee.">
       <div class="toolbar">
         <label class="field-inline">
           <span>Unidad</span>

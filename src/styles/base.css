@@ -41,8 +41,8 @@ h1, h2, .brand {
 }
 h1 {
   font-size: var(--fs-2xl);
-  font-weight: 575;
-  letter-spacing: -0.03em;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
 }
 h2 {
   font-size: var(--fs-xl);
@@ -442,7 +442,7 @@ h1:focus-visible {
   flex-direction: column;
 }
 .topbar {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
@@ -921,4 +921,23 @@ html[data-motion='reduce'] *::after {
   a {
     color: #000;
   }
+}
+
+/* Ramita decorativa al pie de la barra lateral: solo con espacio vertical de sobra */
+.sidebar-art {
+  width: 7.5rem;
+  height: auto;
+  margin: auto 0 0 var(--sp-5);
+  padding-top: var(--sp-5);
+}
+.sidebar-art + .sidebar-foot { margin-top: 0; }
+.shell.is-rail .sidebar-art { display: none; }
+@media (max-height: 760px) {
+  .sidebar-art { display: none; }
+  .sidebar-art + .sidebar-foot { margin-top: auto; }
+}
+/* Barra contraída por ancho (escritorio compacto): sin ramita; en el cajón móvil vuelve a verse */
+@media (max-width: 1180px) and (min-width: 861px) {
+  .sidebar-art { display: none; }
+  .sidebar-art + .sidebar-foot { margin-top: auto; }
 }

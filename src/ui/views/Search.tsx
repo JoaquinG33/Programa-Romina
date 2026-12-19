@@ -36,7 +36,7 @@ export default function Search() {
   const groups = (Object.keys(KIND_LABEL) as DocKind[]).map((k) => [k, all.filter((h) => h.kind === k)] as const).filter(([, l]) => l.length);
 
   return (
-    <Page title="Búsqueda" lead="Material de estudio, conceptos, glosario, preguntas, visuales y ciclos. También podés buscar en el texto de las fuentes.">
+    <Page title="Búsqueda" art="magnifier" lead="Material de estudio, conceptos, glosario, preguntas, visuales y ciclos. También podés buscar en el texto de las fuentes.">
       <form class="toolbar" role="search" onSubmit={(e) => { e.preventDefault(); go(`#/buscar?q=${encodeURIComponent(q)}`); }}>
         <label class="search-field" style={{ maxWidth: "36rem" }}>
           <span class="sr-only">Buscar</span>

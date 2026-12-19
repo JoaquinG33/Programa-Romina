@@ -112,7 +112,7 @@ export default function QuickReview() {
   }
 
   return (
-    <Page title="Repaso rápido" lead="Una sesión corta de duración fija que mezcla tarjetas pendientes, resúmenes de tus conceptos más débiles y preguntas.">
+    <Page title="Repaso rápido" art="hourglass" lead="Una sesión corta de duración fija que mezcla tarjetas pendientes, resúmenes de tus conceptos más débiles y preguntas.">
       <div class="form">
         <fieldset>
           <legend>¿Cuánto tiempo tenés?</legend>

@@ -36,7 +36,7 @@ export default function Errors() {
 
   if (all.length === 0)
     return (
-      <Page title="Cuaderno de errores">
+      <Page title="Cuaderno de errores" art="errata">
         <Empty title="Todavía no registraste errores.">
           <p>Cada respuesta incorrecta en cuestionarios, repaso o simulacro aparece acá con su tipo de error, tu nota y ejercicios alternativos.</p>
           <p>

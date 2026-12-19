@@ -1,6 +1,7 @@
 import { app, reg, useApp } from '../state';
 import { Page, Meter, pct, Notice } from '../components/common';
 import { Icon } from '../components/Icon';
+import { Illustration, UNIT_ART } from '../components/Illustration';
 import { Refs } from '../components/Prov';
 import { Md } from '../components/Md';
 import { LEVEL_LABEL, unitProgress } from '../../engine/mastery';
@@ -15,7 +16,7 @@ export default function Library({ unit }: { unit?: string }) {
 
   if (!up) {
     return (
-      <Page title="Unidades" lead={<>Síntesis de cada concepto en tres niveles, para repasar lo estudiado. Para aprender un tema desde el principio, usá el <a href="#/estudio">Material de estudio</a>.</>}>
+      <Page title="Unidades" art="jar" lead={<>Síntesis de cada concepto en tres niveles, para repasar lo estudiado. Para aprender un tema desde el principio, usá el <a href="#/estudio">Material de estudio</a>.</>}>
         {unit && <Notice kind="warn">No existe la unidad «{unit}».</Notice>}
         <ul class="rows unit-rows">
           {reg.units.map((u) => {
@@ -24,8 +25,9 @@ export default function Library({ unit }: { unit?: string }) {
             return (
               <li key={u.id}>
                 <a href={`#/unidad/${u.id}`} class="row-link">
-                  <span class="unit-row-code" aria-hidden="true">
-                    {u.code}
+                  <span class={`unit-row-badge tone-${u.id}`} aria-hidden="true">
+                    <Illustration name={UNIT_ART[u.id] ?? 'sprig'} />
+                    <span class="unit-row-code">{u.code}</span>
                   </span>
                   <span class="row-main">
                     <span class="row-title">

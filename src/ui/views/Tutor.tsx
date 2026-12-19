@@ -29,7 +29,7 @@ export default function Tutor() {
 
   if (!data.apiKey)
     return (
-      <Page title="Tutor socrático" lead="Diálogo guiado por preguntas sobre un concepto, generado por un modelo de IA real a partir del material del curso.">
+      <Page title="Tutor socrático" art="bubbles" lead="Diálogo guiado por preguntas sobre un concepto, generado por un modelo de IA real a partir del material del curso.">
         <Notice kind="info">
           <p>
             <strong>Este módulo requiere una clave de API de Anthropic</strong> (servicio de pago por uso, ajeno a esta app). Sin clave, el tutor no funciona: la suite no simula respuestas de IA con textos fijos.
@@ -80,7 +80,7 @@ export default function Tutor() {
   };
 
   return (
-    <Page title="Tutor socrático" narrow lead="El tutor responde con preguntas para que razones; se apoya en el material del concepto elegido y avisa cuando algo no está en él.">
+    <Page title="Tutor socrático" art="bubbles" narrow lead="El tutor responde con preguntas para que razones; se apoya en el material del concepto elegido y avisa cuando algo no está en él.">
       <div class="chat-bar">
         <label class="field-inline">
           <span>Concepto</span>

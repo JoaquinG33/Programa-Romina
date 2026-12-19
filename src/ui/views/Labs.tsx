@@ -52,7 +52,7 @@ export default function Labs({ id }: { id?: string }) {
     );
   }
   return (
-    <Page title="Laboratorios" lead="Ordenar, clasificar, construir e identificar. Cada resultado cuenta como práctica aplicada de los conceptos involucrados.">
+    <Page title="Laboratorios" art="flask" lead="Ordenar, clasificar, construir e identificar. Cada resultado cuenta como práctica aplicada de los conceptos involucrados.">
       <ul class="rows no-icon lab-rows">
         {Object.keys(LABS).map((id) => {
           const mine = runs.filter((r) => r.lab === id);

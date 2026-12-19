@@ -35,7 +35,7 @@ function Prefs() {
   }, []);
 
   return (
-    <Page title="Preferencias" lead="Apariencia, lectura y voz. Los cambios se aplican y se guardan al instante.">
+    <Page title="Preferencias" art="can" lead="Apariencia, lectura y voz. Los cambios se aplican y se guardan al instante.">
       <section class="settings-group" aria-labelledby="h-look">
         <header>
           <h2 id="h-look">Apariencia</h2>

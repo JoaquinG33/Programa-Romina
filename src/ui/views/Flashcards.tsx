@@ -151,7 +151,7 @@ export default function Flashcards() {
   }
 
   return (
-    <Page title="Tarjetas" lead="Repetición espaciada: cada tarjeta vuelve justo antes de que empieces a olvidarla.">
+    <Page title="Tarjetas" art="cards" lead="Repetición espaciada: cada tarjeta vuelve justo antes de que empieces a olvidarla.">
       {concept && (
         <Notice>
           Concepto: <strong>{reg.conceptById.get(concept)?.title}</strong>. <a href="#/tarjetas">Ver todo el mazo</a>

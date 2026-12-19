@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { reg, useApp } from '../state';
 import { Icon } from './Icon';
+import { Illustration } from './Illustration';
 
 export interface Crumb {
   href: string;
@@ -18,6 +19,8 @@ export function Page(props: {
   crumbs?: Crumb[];
   /** Título visible distinto del de la pestaña del navegador (p. ej. con formato). */
   heading?: ComponentChildren;
+  /** Ilustración decorativa a la derecha de la cabecera. */
+  art?: string;
 }) {
   const h = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -28,7 +31,7 @@ export function Page(props: {
   }, [props.title]);
   return (
     <div class={`page${props.wide ? ' page-wide' : ''}${props.narrow ? ' page-narrow' : ''}`}>
-      <header class="page-head">
+      <header class={`page-head${props.art ? ' has-art' : ''}`}>
         <div>
           {props.crumbs && props.crumbs.length > 0 && (
             <nav class="crumbs" aria-label="Ubicación">
@@ -46,6 +49,7 @@ export function Page(props: {
           {props.lead && <p class="lead">{props.lead}</p>}
         </div>
         {props.actions && <div class="page-actions">{props.actions}</div>}
+        {props.art && <Illustration name={props.art} class="page-art" />}
       </header>
       {props.children}
     </div>
